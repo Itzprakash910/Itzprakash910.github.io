@@ -11,12 +11,14 @@
     } catch (e) {}
   </script>
 
-  <!-- Site verification: add the Google Search Console and Bing Webmaster Tools meta tags here once you verify the site -->
+  <!-- Google Search Console verification -->
+  <meta name="google-site-verification" content="y5nkHkHJbFKg1kM64PUEwcVN-XjzTCi_-oR4ViiCClM" />
+  <meta name="google-site-verification" content="zkxLRUHc77hwmdCTPJp6gfOg4blrgPaqYY0UXXx5DjE" />
 
   <!-- Primary meta tags -->
   <title>Omprakash Ahirwar | Developer, Designer, Photographer and Content Creator</title>
   <meta name="description" content="Omprakash Ahirwar is a developer, designer, photographer and content creator from Patharya, Chhatarpur, Madhya Pradesh. See his web projects, PresetHub, skills, photography and social media links.">
-  <meta name="keywords" content="Omprakash Ahirwar, Omprakash Ahirwar developer, Omprakash Ahirwar photographer, Omprakash Ahirwar designer, Omprakash Ahirwar creator, Omprakash, Ahirwar, Itzprakash910, heyomii, heyomii_____08, Omprakash Ahirwar Patharya, Omprakash Ahirwar Chhatarpur, Omprakash Ahirwar Khajuraho, Patharya, Chhatarpur, Madhya Pradesh, 471625, Khajuraho, developer, web developer, designer, UI designer, photographer, content creator, quote posts, reels, photography, PresetHub, presethub.site, Lightroom presets, shayari, Hindi shayari, portfolio, ओमप्रकाश अहिरवार">
+  <meta name="keywords" content="Omprakash Ahirwar, Omprakash Ahirwar developer, Omprakash Ahirwar photographer, Omprakash Ahirwar designer, Omprakash Ahirwar creator, Omprakash, Ahirwar, Itzprakash910, heyomii, heyomii_____08, Omprakash Ahirwar Patharya, Omprakash Ahirwar Chhatarpur, Omprakash Ahirwar Khajuraho, Patharya, Chhatarpur, Madhya Pradesh, 471625, Khajuraho, developer, web developer, designer, UI designer, photographer, content creator, quote posts, reels, photography, PresetHub, presethub.site, Lightroom presets, shayari, Hindi shayari, portfolio, Crezy_op, Telegram, ओमप्रकाश अहिरवार">
   <meta name="author" content="Omprakash Ahirwar">
   <meta name="creator" content="Omprakash Ahirwar">
   <meta name="publisher" content="Omprakash Ahirwar">
@@ -45,6 +47,7 @@
   <link rel="me" href="https://www.instagram.com/heyomii_____08">
   <link rel="me" href="https://www.facebook.com/share/1MA136zU3r/">
   <link rel="me" href="https://github.com/Itzprakash910">
+  <link rel="me" href="https://t.me/Crezy_op">
 
   <!-- Icons and app manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -111,6 +114,7 @@
           "https://www.instagram.com/heyomii_____08",
           "https://www.facebook.com/share/1MA136zU3r/",
           "https://github.com/Itzprakash910",
+          "https://t.me/Crezy_op",
           "https://nchat-in.onrender.com/u/iamomprakash"
         ],
         "mainEntityOfPage": { "@id": "https://itzprakash910.github.io/#webpage" }
@@ -459,6 +463,94 @@
       }
     }
 
+    /* ---------- Profile card ---------- */
+    .profile-card {
+      display: grid;
+      gap: 1.75rem;
+      padding-bottom: 0.5rem;
+    }
+    .profile-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem 1.5rem;
+      align-items: center;
+    }
+    .avatar-ring {
+      width: 6.5rem;
+      height: 6.5rem;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .avatar {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid var(--paper);
+      object-fit: cover;
+      object-position: 50% 62%;
+    }
+    .profile-name {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.1;
+    }
+    .profile-handle {
+      color: var(--ink-soft);
+      margin-top: 0.2rem;
+    }
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+    .profile-actions .btn {
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+    }
+    .profile-actions .btn-primary .icon { color: #161A2E; margin-right: 0.4rem; }
+    .profile-bio p { margin-top: 0.15rem; }
+    .profile-bio p:first-child { font-weight: 600; }
+    .profile-location {
+      display: flex;
+      align-items: center;
+      color: var(--ink-soft);
+      margin-top: 0.4rem !important;
+    }
+    .profile-location .icon { margin-right: 0.5rem; }
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .profile-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .profile-links a:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+    .profile-links a:hover .icon { color: var(--paper); }
+    .profile-links .icon { margin-right: 0; }
+
+    @media (min-width: 40rem) {
+      .avatar-ring { width: 10rem; height: 10rem; }
+    }
+
     /* ---------- Icons and social links ---------- */
     .icon {
       display: inline-block;
@@ -488,10 +580,67 @@
 
     .site-footer address { font-style: normal; margin-bottom: 0.5rem; }
 
+    /* ---------- Motion ---------- */
+    /* Hero entrance, plays once on load */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(0.75rem); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero h1 span,
+    .lede,
+    .actions,
+    .social-row {
+      animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero h1 span + span { animation-delay: 0.08s; }
+    .lede { animation-delay: 0.2s; }
+    .actions { animation-delay: 0.3s; }
+    .social-row { animation-delay: 0.38s; }
+
+    /* Theme switch fades instead of snapping */
+    body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+    /* Reading progress along the top edge */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Hover responses: the element that is touched is the one that moves */
+    .avatar-ring { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .avatar-ring:hover { transform: rotate(-8deg); }
+
+    .work-item { position: relative; transition: padding-left 0.25s ease; }
+    .work-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+    .work-item:hover { padding-left: 1rem; }
+    .work-item:hover::before { transform: scaleY(1); }
+
+    .skill li { transition: color 0.2s ease, padding-left 0.2s ease; }
+    .skill li:hover { color: var(--ink); padding-left: 0.4rem; }
+
     /* ---------- Motion preference ---------- */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -529,21 +678,48 @@
 
     <section id="about" class="section wrap">
       <h2>About</h2>
-      <div class="section-body about-grid">
-        <figure class="portrait">
-          <img src="aimprakash.jpg" alt="Portrait of Omprakash Ahirwar standing on a sunny road with trees behind him" width="847" height="1125" loading="lazy" decoding="async">
-        </figure>
-        <div>
-          <p class="about-text">I'm Omprakash Ahirwar. I work across code, design and content: small web projects, interface ideas, photography, and reels and quote posts that I share regularly. This page is the easiest place to see my work and get in touch.</p>
-          <dl class="facts">
-            <div><dt>Name</dt><dd>Omprakash Ahirwar</dd></div>
-            <div><dt>Works in</dt><dd>Web development, interface design, photography and content creation</dd></div>
-            <div><dt>Project</dt><dd>PresetHub, a Lightroom presets and shayari website</dd></div>
-            <div><dt>Based in</dt><dd>Patharya, Chhatarpur District, Madhya Pradesh 471625, India, near Khajuraho</dd></div>
-            <div><dt>Online</dt><dd>Instagram, Facebook and GitHub, listed under Contact</dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:boy7676544@gmail.com">boy7676544@gmail.com</a></dd></div>
-          </dl>
-        </div>
+      <div class="section-body">
+        <article class="profile-card" aria-labelledby="profile-name">
+          <header class="profile-head">
+            <div class="avatar-ring">
+              <img class="avatar" src="aimprakash.jpg" alt="Profile photo of Omprakash Ahirwar" width="847" height="1125" loading="lazy" decoding="async">
+            </div>
+            <div class="profile-id">
+              <h3 id="profile-name" class="profile-name">Omprakash Ahirwar</h3>
+              <p class="profile-handle">@heyomii_____08</p>
+              <div class="profile-actions">
+                <a class="btn btn-primary" href="https://t.me/Crezy_op"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i>Message on Telegram</a>
+                <button id="share-btn" class="btn" type="button">Share profile</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="profile-bio">
+            <p>Developer, designer, photographer and creator.</p>
+            <p>Quote posts, photos and reels.</p>
+            <p>DM for collaboration on Instagram or Telegram.</p>
+            <p class="profile-location"><i class="fa-solid fa-location-dot icon" aria-hidden="true"></i>Patharya, Chhatarpur, Madhya Pradesh, India</p>
+          </div>
+
+          <ul class="profile-links">
+            <li><a href="https://presethub.site/"><i class="fa-solid fa-globe icon" aria-hidden="true"></i>presethub.site</a></li>
+            <li><a href="https://t.me/Crezy_op"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i>@Crezy_op</a></li>
+            <li><a href="https://www.instagram.com/heyomii_____08"><i class="fa-brands fa-instagram icon" aria-hidden="true"></i>Instagram</a></li>
+            <li><a href="https://www.facebook.com/share/1MA136zU3r/"><i class="fa-brands fa-facebook-f icon" aria-hidden="true"></i>Facebook</a></li>
+            <li><a href="https://github.com/Itzprakash910"><i class="fa-brands fa-github icon" aria-hidden="true"></i>GitHub</a></li>
+            <li><a href="https://nchat-in.onrender.com/u/iamomprakash"><i class="fa-solid fa-link icon" aria-hidden="true"></i>More links</a></li>
+            <li><a href="mailto:boy7676544@gmail.com"><i class="fa-solid fa-envelope icon" aria-hidden="true"></i>Email</a></li>
+          </ul>
+        </article>
+
+        <dl class="facts">
+          <div><dt>Name</dt><dd>Omprakash Ahirwar</dd></div>
+          <div><dt>Works in</dt><dd>Web development, interface design, photography and content creation</dd></div>
+          <div><dt>Project</dt><dd>PresetHub, a Lightroom presets and shayari website</dd></div>
+          <div><dt>Based in</dt><dd>Patharya, Chhatarpur District, Madhya Pradesh 471625, India, near Khajuraho</dd></div>
+          <div><dt>Online</dt><dd>Instagram, Facebook, GitHub and Telegram</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:boy7676544@gmail.com">boy7676544@gmail.com</a></dd></div>
+        </dl>
       </div>
     </section>
 
@@ -604,6 +780,14 @@
         <p class="contact-lede">For collaboration, freelance work, or just a hello, send a DM on Instagram or message me on Facebook.</p>
         <ul class="contact-list">
           <li>
+            <span class="platform"><i class="fa-brands fa-telegram icon" aria-hidden="true"></i>Telegram</span>
+            <a href="https://t.me/Crezy_op">@Crezy_op</a>
+          </li>
+          <li>
+            <span class="platform"><i class="fa-solid fa-globe icon" aria-hidden="true"></i>Website</span>
+            <a href="https://presethub.site/">presethub.site</a>
+          </li>
+          <li>
             <span class="platform"><i class="fa-solid fa-envelope icon" aria-hidden="true"></i>Email</span>
             <a href="mailto:boy7676544@gmail.com">boy7676544@gmail.com</a>
           </li>
@@ -656,6 +840,34 @@
         applyTheme(next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+      var shareBtn = document.getElementById('share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          if (navigator.share) {
+            navigator.share({ title: document.title, url: url }).catch(function () {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(function () {
+              shareBtn.textContent = 'Link copied';
+              setTimeout(function () { shareBtn.textContent = 'Share profile'; }, 2000);
+            }).catch(function () {});
+          }
+        });
+      }
+      var bar = document.createElement('div');
+      bar.className = 'scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+
+      function updateProgress() {
+        var el = document.documentElement;
+        var max = el.scrollHeight - el.clientHeight;
+        var ratio = max > 0 ? el.scrollTop / max : 0;
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      updateProgress();
     })();
   </script>
 </body>
