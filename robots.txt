@@ -1,0 +1,5 @@
+# Public portfolio: all crawlers may read the site
+User-agent: *
+Allow: /
+
+Sitemap: https://itzprakash910.github.io/sitemap.xml
