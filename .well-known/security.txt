@@ -1,0 +1,5 @@
+# Security contact for this website
+Contact: mailto:boy7676544@gmail.com
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://itzprakash910.github.io/.well-known/security.txt

@@ -1,36 +1,34 @@
 # Itzprakash910.github.io
 
-Personal portfolio of Omprakash Ahirwar, a single static page for GitHub Pages.
+Personal portfolio of Omprakash Ahirwar. A static site for GitHub Pages: no backend, no database, no login.
 
 Live site: https://itzprakash910.github.io
 
 ## Files
 
-- `index.html`: the whole site (HTML, CSS, JavaScript and structured data)
-- `fonts/`: self-hosted Bricolage Grotesque and IBM Plex Sans (SIL Open Font License, see the licence files there)
-- `avatar-320.jpg`, `avatar-480.jpg`: profile photo for different screen sizes
+- `index.html`: the home page (profile card, skills, work, writing, FAQ, contact)
+- `privacy.html`: privacy notice
+- `404.html`: friendly error page (not indexed)
+- `fonts/`: self-hosted Bricolage Grotesque and IBM Plex Sans (SIL Open Font License, licence files included)
+- `avatar-320.jpg`, `avatar-480.jpg` and `.webp` versions: profile photo for different screens
 - `aimprakash.jpg`: full portrait, used in structured data
 - `og-image.jpg`: social share preview (1200x630)
 - `icon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `site.webmanifest`: icons and app manifest
-- `robots.txt`, `sitemap.xml`: crawler files
-- `llms.txt`: short summary for AI tools
-- `googlebd85aa1dfde78f37.html`: Google Search Console verification file, keep it
-- `.nojekyll`: tells GitHub Pages to serve the files as they are
-- `push.sh`: commits and pushes changes
+- `robots.txt`, `sitemap.xml`: crawler files (AI crawler policy is inside robots.txt)
+- `llms.txt`: short summary and FAQ for AI tools
+- `.well-known/security.txt`: security contact
+- `googlebd85aa1dfde78f37.html`: Google Search Console verification file. Keep it.
+- `CHECKLIST.md`: review of the website against the checklists, with actions
+- `.nojekyll`, `.gitignore`, `push.sh`
 
 Icons are inline SVG paths from Font Awesome Free (CC BY 4.0).
 
+## Analytics
+
+Analytics is off. To turn it on, set `GA_MEASUREMENT_ID` in the script of `index.html` and `privacy.html`. A consent banner then appears, and nothing loads until a visitor accepts.
+
 ## Update the site
 
-Edit `index.html`, then run:
+Edit the files, then run:
 
     bash push.sh "Describe the change"
-
-
-## SEO and accessibility update (21 December 2026)
-
-- Removed the obsolete `meta keywords` tag and legacy geographic metadata.
-- Refined the homepage description and visible portfolio copy.
-- Updated the structured-data modification date and sitemap date.
-- Improved the profile-share action with clipboard fallback and accessible status feedback.
-- Kept the existing one-page structure, design, images, fonts, profile links and Google verification file.

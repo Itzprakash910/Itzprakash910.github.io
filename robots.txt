@@ -1,5 +1,23 @@
-# Public portfolio: all crawlers may read the site
+# Public portfolio: all public pages may be crawled
 User-agent: *
 Allow: /
+
+# Search and answer crawlers: allowed, so the site can be found and cited
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Training crawlers: blocked by a POLICY CHOICE. Delete this block to allow them.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
 
 Sitemap: https://itzprakash910.github.io/sitemap.xml
