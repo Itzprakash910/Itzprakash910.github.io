@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-U/AGOWwX4YkRvXvu0bvl3dBAL/3Py+mvRRkW1ROPVlo=' https://www.googletagmanager.com; style-src 'self' 'sha256-M2E3/UQ+dDq3YuHr9k+ikPNn59MiEShW6lQyXIr3tLU='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-qVcRGkj4wyZrlMlBLluUYwgF0E7SmjZoWarBFsxkQfA=' https://www.googletagmanager.com; style-src 'self' 'sha256-r708mpG1f2oOoHQG0Fvb8hmwLFXQZMS0ckbjnGBJgpg='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <script>
     /* Mark that JavaScript runs, then apply the saved theme before first paint */
     document.documentElement.classList.add('js');
@@ -582,6 +582,138 @@
     .footer-list a { display: inline-flex; align-items: center; }
     .avatar-ring picture { display: block; width: 100%; height: 100%; }
 
+    .footer-bottom { position: relative; border-top: 0; }
+    .footer-bottom::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: clamp(1.25rem, 4vw, 3rem);
+      right: clamp(1.25rem, 4vw, 3rem);
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ---------- v3: header, buttons, footer ---------- */
+    .site-header { background: var(--paper); }
+    .site-header.is-scrolled { background: var(--paper); }
+    @supports (backdrop-filter: blur(4px)) {
+      .site-header.is-scrolled {
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+    }
+    .header-inner { min-height: 4.5rem; gap: 1rem 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .brand:hover .brand-mark { background: var(--accent); color: #161A2E; }
+    .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
+    .header-actions { gap: 0.5rem; }
+    .header-cta { min-height: 2.75rem; }
+
+    /* Navigation: dropdown below 52rem, inline from 52rem */
+    @media (max-width: 51.99rem) {
+      .nav-toggle { display: inline-flex; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+        box-shadow: 0 12px 24px -16px rgba(22, 26, 46, 0.35);
+        padding: 0.25rem clamp(1.25rem, 4vw, 3rem) 1rem;
+      }
+      .site-nav.is-open { display: block; }
+      .site-nav ul { display: grid; }
+      .site-nav a {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.6rem 0 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--rule);
+        font-size: 1.05rem;
+        font-weight: 500;
+        background-image: none;
+        text-decoration: none;
+      }
+      .site-nav li:last-child a { border-bottom: 0; }
+      .site-nav a[aria-current="location"] { box-shadow: inset 3px 0 0 var(--accent); font-weight: 700; }
+    }
+    @media (min-width: 52rem) {
+      .nav-toggle { display: none; }
+      .site-nav { display: block; position: static; background: none; border: 0; box-shadow: none; padding: 0; }
+      .site-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+      .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 0 2px;
+        border: 0;
+        font-size: 0.98rem;
+        font-weight: 500;
+      }
+      .site-nav a[aria-current="location"] { background-size: 100% 2px; }
+    }
+
+    /* Buttons */
+    .btn { min-height: 2.75rem; padding: 0.7rem 1.25rem; letter-spacing: 0.01em; }
+    .btn-small { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.93rem; }
+    .btn .icon { width: 1em; height: 1em; }
+    .btn .nudge { transition: transform 0.2s ease; }
+    .btn:hover .nudge { transform: translateX(3px); }
+    .btn:focus-visible, .icon-btn:focus-visible, .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .icon-btn { width: 2.75rem; height: 2.75rem; text-decoration: none; }
+    .icon-btn:active { transform: translateY(1px); }
+
+    /* Footer */
+    .site-footer { background: var(--paper); padding-top: clamp(3rem, 7vw, 4.5rem); }
+    .footer-top { display: grid; grid-template-columns: 1fr; gap: 2.5rem 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand .brand { gap: 0.8rem; }
+    .footer-brand .brand-mark { width: 2.75rem; height: 2.75rem; }
+    .footer-about { color: var(--ink-soft); max-width: 42ch; margin-top: 1.1rem; }
+    .social-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+    .footer-col .footer-title { font-size: 1.05rem; margin-bottom: 0.9rem; }
+    .footer-list { display: grid; gap: 0.1rem; list-style: none; padding: 0; margin: 0; }
+    .footer-list li { min-width: 0; }
+    .footer-list a { display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; overflow-wrap: anywhere; color: var(--ink); }
+    .footer-list .icon { width: 1rem; height: 1rem; color: var(--ink-soft); flex: none; }
+    .footer-address { display: flex; align-items: flex-start; gap: 0.6rem; color: var(--ink-soft); font-size: 0.97rem; line-height: 1.5; padding-top: 0.5rem; }
+    .footer-address .icon { width: 1rem; height: 1rem; margin-top: 0.3rem; flex: none; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .footer-bottom p { flex: 1 1 auto; margin: 0; }
+    .footer-legal { display: flex; align-items: center; gap: 1.25rem; }
+    .footer-legal a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+    .back-to-top { flex: none; }
+    @media (min-width: 40rem) {
+      .footer-top { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+      .footer-brand { grid-column: auto; }
+    }
+
     /* ---------- Reduced motion: no movement, everything visible ---------- */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -597,26 +729,25 @@
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top">Omprakash</a>
+      <a class="brand" href="#top" aria-label="Omprakash Ahirwar, back to top">
+        <span class="brand-mark" aria-hidden="true">OA</span>
+      </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a class="slide-link" href="index.html#about">About</a></li>
-          <li><a class="slide-link" href="index.html#skills">Skills</a></li>
-          <li><a class="slide-link" href="index.html#work">Work</a></li>
-          <li><a class="slide-link" href="index.html#writing">Writing</a></li>
-          <li><a class="slide-link" href="index.html#contact">Contact</a></li>
+          <li><a class="slide-link" href="index.html#about" data-spy="about">About</a></li>
+          <li><a class="slide-link" href="index.html#skills" data-spy="skills">Skills</a></li>
+          <li><a class="slide-link" href="index.html#work" data-spy="work">Work</a></li>
+          <li><a class="slide-link" href="index.html#writing" data-spy="writing">Writing</a></li>
+          <li><a class="slide-link" href="index.html#faq" data-spy="faq">FAQ</a></li>
+          <li><a class="slide-link" href="index.html#contact" data-spy="contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-small header-cta" href="index.html#contact">Say hello</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
-          <svg class="icon i-moon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg><svg class="icon i-sun" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon i-bars" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg><svg class="icon i-x" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg>
-        </button>
+        <a class="btn btn-primary btn-small header-cta" href="index.html#contact">Say hello</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg class="icon i-moon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg><svg class="icon i-sun" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg></button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon i-bars" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg><svg class="icon i-x" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></button>
       </div>
     </div>
   </header>
@@ -654,43 +785,51 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
+    <div class="wrap footer-top">
       <div class="footer-brand">
-        <a class="wordmark" href="#top">Omprakash Ahirwar</a>
-        <p>Developer, designer, photographer and creator. Building small web projects, photos, reels and quote posts.</p>
-        <address><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg><span>Patharya, Chhatarpur District, Madhya Pradesh 471625, India</span></address>
+        <a class="brand" href="#top" aria-label="Omprakash Ahirwar, back to top">
+          <span class="brand-mark" aria-hidden="true">OA</span>
+          <span class="brand-name">Omprakash Ahirwar</span>
+        </a>
+        <p class="footer-about">Developer, designer, photographer and creator. Small web projects, photos, reels and quote posts.</p>
+        <ul class="social-buttons" aria-label="Social profiles">
+          <li><a class="icon-btn" href="https://www.instagram.com/heyomii_____08" aria-label="Instagram"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+          <li><a class="icon-btn" href="https://www.facebook.com/share/1MA136zU3r/" aria-label="Facebook"><svg class="icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></svg></a></li>
+          <li><a class="icon-btn" href="https://github.com/Itzprakash910" aria-label="GitHub"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></a></li>
+          <li><a class="icon-btn" href="https://t.me/Crezy_op" aria-label="Telegram"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg></a></li>
+          <li><a class="icon-btn" href="mailto:boy7676544@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a></li>
+        </ul>
       </div>
 
-      <nav aria-labelledby="footer-explore">
+      <nav class="footer-col" aria-labelledby="footer-explore">
         <h2 id="footer-explore" class="footer-title">Explore</h2>
         <ul class="footer-list">
           <li><a class="slide-link" href="index.html#about">About</a></li>
           <li><a class="slide-link" href="index.html#skills">Skills</a></li>
           <li><a class="slide-link" href="index.html#work">Work</a></li>
           <li><a class="slide-link" href="index.html#writing">Writing</a></li>
+          <li><a class="slide-link" href="index.html#faq">FAQ</a></li>
           <li><a class="slide-link" href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <nav aria-labelledby="footer-find">
-        <h2 id="footer-find" class="footer-title">Find me</h2>
+      <div class="footer-col">
+        <h2 class="footer-title">Get in touch</h2>
         <ul class="footer-list">
-          <li><a class="slide-link" href="https://www.instagram.com/heyomii_____08"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>Instagram</a></li>
-          <li><a class="slide-link" href="https://www.facebook.com/share/1MA136zU3r/"><svg class="icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></svg>Facebook</a></li>
-          <li><a class="slide-link" href="https://github.com/Itzprakash910"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>GitHub</a></li>
-          <li><a class="slide-link" href="https://t.me/Crezy_op"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg>Telegram</a></li>
-          <li><a class="slide-link" href="https://presethub.site/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>presethub.site</a></li>
-          <li><a class="slide-link" href="mailto:boy7676544@gmail.com"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>Email</a></li>
+          <li><a class="slide-link" href="mailto:boy7676544@gmail.com"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg><span>boy7676544@gmail.com</span></a></li>
+          <li><a class="slide-link" href="https://t.me/Crezy_op"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg><span>@Crezy_op</span></a></li>
+          <li><a class="slide-link" href="https://presethub.site/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg><span>presethub.site</span></a></li>
+          <li class="footer-address"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg><span>Patharya, Chhatarpur District, Madhya Pradesh 471625, India</span></li>
         </ul>
-      </nav>
+      </div>
     </div>
 
     <div class="wrap footer-bottom">
       <p>&copy; 2026 Omprakash Ahirwar. Last updated <time datetime="2026-12-20">20 December 2026</time>.</p>
       <nav class="footer-legal" aria-label="Legal">
         <a class="slide-link" href="privacy.html">Privacy</a>
-        <a class="btn btn-small" href="#top"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg>Back to top</a>
       </nav>
+      <a class="icon-btn back-to-top" href="#top" aria-label="Back to top"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></a>
     </div>
   </footer>
 
@@ -718,8 +857,8 @@
         root.dataset.theme = theme;
         var dark = theme === 'dark';
         themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-        moon.hidden = dark;
-        sun.hidden = !dark;
+        moon.toggleAttribute('hidden', dark);
+        sun.toggleAttribute('hidden', !dark);
       }
       applyTheme(currentTheme());
       themeBtn.addEventListener('click', function () {
@@ -737,8 +876,8 @@
         nav.classList.toggle('is-open', open);
         navBtn.setAttribute('aria-expanded', String(open));
         navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        bars.hidden = open;
-        cross.hidden = !open;
+        bars.toggleAttribute('hidden', open);
+        cross.toggleAttribute('hidden', !open);
       }
       setMenu(false);
       navBtn.addEventListener('click', function () {
@@ -791,6 +930,26 @@
           }
         });
       }
+      /* Highlight the nav link of the section that is in view */
+      (function () {
+        var links = document.querySelectorAll('.site-nav a[data-spy]');
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var byId = {};
+        links.forEach(function (a) { byId[a.getAttribute('data-spy')] = a; });
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            var link = byId[entry.target.id];
+            if (link) link.setAttribute('aria-current', 'location');
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(byId).forEach(function (id) {
+          var section = document.getElementById(id);
+          if (section) spy.observe(section);
+        });
+      })();
+
       /* Optional Google Analytics. Put a G-XXXXXXXXXX id in GA_MEASUREMENT_ID to enable it.
          While it is empty nothing loads and no banner is shown. */
       var GA_MEASUREMENT_ID = '';

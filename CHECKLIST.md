@@ -150,3 +150,12 @@ Documents:
 | Audit | LOCK 18-point review | LOCK 1-18 | DONE | 1, 2, 7, 12, 14 DONE; 11 partial (headers); 3-6, 8-10, 13, 15, 16 N/A; 17 DONE (history scan); 18 is this file |
 
 Note on the Token guide's myths: 2FA does not stop a token that was stolen after login, and incognito does not stop malware. Passkeys and device sign-out are the real protection.
+
+## 6. UI v3: home page header, buttons and footer
+
+- Header: monogram brand, six navigation links, one primary "Say hello" button, and icon buttons for theme and menu. Below 52rem the navigation becomes a dropdown, so nothing overflows on tablets.
+- Active section: the nav link of the section in view is highlighted (aria-current), on both desktop and mobile.
+- Buttons: one system for all buttons. Minimum 44 px height, visible focus ring, hover state, and an arrow icon on the main call to action.
+- Footer: brand with social icon buttons, Explore links, a contact column, and a bottom bar with the privacy link and back-to-top button. Single column on mobile, three columns on desktop.
+- Bug fixed: theme and menu icons were both visible because the hidden attribute does not apply to SVG via the JavaScript property. Now the attribute is toggled correctly.
+- Browser checks (Chromium, local HTTP): no horizontal overflow at 375, 820 and 1280 px; no console errors or warnings; menu, theme switch and footer tested in light and dark.
