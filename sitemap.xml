@@ -3,16 +3,14 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://itzprakash910.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://itzprakash910.github.io/aimprakash.jpg</image:loc>
       <image:title>Omprakash Ahirwar</image:title>
     </image:image>
     <image:image>
       <image:loc>https://itzprakash910.github.io/og-image.jpg</image:loc>
-      <image:title>Omprakash Ahirwar, developer, designer, photographer and creator</image:title>
+      <image:title>Omprakash Ahirwar portfolio preview</image:title>
     </image:image>
   </url>
 </urlset>

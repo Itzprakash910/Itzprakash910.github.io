@@ -25,3 +25,12 @@ Icons are inline SVG paths from Font Awesome Free (CC BY 4.0).
 Edit `index.html`, then run:
 
     bash push.sh "Describe the change"
+
+
+## SEO and accessibility update (21 December 2026)
+
+- Removed the obsolete `meta keywords` tag and legacy geographic metadata.
+- Refined the homepage description and visible portfolio copy.
+- Updated the structured-data modification date and sitemap date.
+- Improved the profile-share action with clipboard fallback and accessible status feedback.
+- Kept the existing one-page structure, design, images, fonts, profile links and Google verification file.
