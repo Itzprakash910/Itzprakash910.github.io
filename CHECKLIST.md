@@ -201,3 +201,9 @@ Based on the reels you shared (backend mistakes, vibe-coding failures, AEO and G
 
 ACTION: Telegram and Instagram stay public, so scammers may still send DMs. In Telegram, hide your phone number and limit who can message you. Never share OTPs or money with anyone who contacts you first.
 ACTION: old commits still contain the email address in git history. Rewriting history with git filter-repo is possible but changes every commit ID. Only do it if you are sure.
+
+## 9. Round 6: consent box fixed to the bottom of the screen
+
+- Cause: the form's consent box and the analytics banner both used the class "consent". The banner's CSS (position: fixed, bottom: 0) was also applied to the form, so the checkbox stuck to the bottom of the screen and did not move when ticked.
+- Fix: the form now uses the class "form-consent". The check script fails the build if the class "consent" is used anywhere except the analytics banner.
+- Browser check at 375 px: the form consent box is position static, it moves with the form, it can be ticked and unticked, and the only fixed element on the page is the hidden analytics banner.

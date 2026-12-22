@@ -116,6 +116,8 @@ for page in PAGES:
             fail(f'{page}: invalid JSON-LD ({err})')
 
     if page == 'index.html':
+        if html.count('class="consent"') != 1:
+            fail('class "consent" must belong to the analytics banner only (form uses form-consent)')
         for needed in ['id="contact-form"', 'id="f-website"', 'name="contact-access-key"',
                        'https://api.web3forms.com/submit', 'id="consent-bar"']:
             if needed not in html:

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-lpnqU9kbAp4tF8/687M2SUglhL4rSazuFvU5/Dg6D3o='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-MvaIOHqDR2YLzgvyoMyLQl0aQlFqHMhTWldhhH8vhWs='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <script>
     /* Mark that JavaScript runs, then apply the saved theme before first paint */
     document.documentElement.classList.add('js');
@@ -727,10 +727,10 @@
     .field-error { color: var(--error); font-size: 0.9rem; }
     .field-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .char-count { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
-    .consent { grid-template-columns: auto 1fr; align-items: start; gap: 0.25rem 0.75rem; }
-    .consent input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--ink); }
-    .consent > label { font-weight: 400; color: var(--ink-soft); }
-    .consent .field-error { grid-column: 2; }
+    .form-consent { grid-template-columns: auto 1fr; align-items: start; gap: 0.25rem 0.75rem; }
+    .form-consent input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--ink); }
+    .form-consent > label { font-weight: 400; color: var(--ink-soft); }
+    .form-consent .field-error { grid-column: 2; }
     .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
     .form-status { font-size: 0.95rem; }
     .form-status.is-success { color: var(--success); }
@@ -1086,7 +1086,7 @@
               <p class="char-count" id="message-count">0 / 1000</p>
             </div>
           </div>
-          <div class="field consent">
+          <div class="field form-consent">
             <input id="f-consent" name="consent" type="checkbox" aria-describedby="consent-error">
             <label for="f-consent">I agree that my name, email and message are sent to Omprakash Ahirwar so he can reply. <a href="privacy.html">Read the privacy page</a>.</label>
             <p class="field-error" id="consent-error" aria-live="polite"></p>
