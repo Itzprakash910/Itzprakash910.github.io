@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-MvaIOHqDR2YLzgvyoMyLQl0aQlFqHMhTWldhhH8vhWs='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-DjyWo4yv8sbO7S+lQpOjio1jBhvuEMRBxv9Ee3kdSV8='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <script>
     /* Mark that JavaScript runs, then apply the saved theme before first paint */
     document.documentElement.classList.add('js');
@@ -1009,6 +1009,143 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html.js .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Fluid content and controls ---------- */
+    :root {
+      --section-space: clamp(3rem, 8vw, 5.5rem);
+      --section-gap: clamp(1.5rem, 4vw, 3rem);
+    }
+    body { text-rendering: optimizeLegibility; }
+    .hero {
+      padding-top: clamp(2.5rem, 8vw, 5.5rem);
+      padding-bottom: clamp(3rem, 7vw, 5rem);
+    }
+    .hero-title {
+      max-width: 10.5ch;
+      font-size: clamp(3.35rem, 11.5vw, 8.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.055em;
+    }
+    .lede {
+      margin-top: clamp(1.35rem, 3vw, 2rem);
+      max-width: 36ch;
+      line-height: 1.45;
+    }
+    .actions {
+      gap: clamp(0.55rem, 1.5vw, 0.75rem);
+      margin-top: clamp(1.5rem, 4vw, 2.25rem);
+    }
+    .btn {
+      min-height: 2.75rem;
+      height: auto;
+      justify-content: center;
+      line-height: 1.15;
+      padding: clamp(0.68rem, 1.5vw, 0.78rem) clamp(0.95rem, 2.5vw, 1.25rem);
+    }
+    .btn-small {
+      min-height: 2.75rem;
+      padding: clamp(0.55rem, 1.2vw, 0.65rem) clamp(0.8rem, 2vw, 1rem);
+    }
+    .section {
+      gap: var(--section-gap);
+      padding-top: var(--section-space);
+      padding-bottom: var(--section-space);
+    }
+    .section > h2 { line-height: 1.1; }
+    .profile-card { gap: clamp(1.35rem, 3vw, 1.75rem); }
+    .profile-actions {
+      align-items: stretch;
+      margin-top: clamp(0.75rem, 2vw, 0.95rem);
+    }
+    .profile-actions .btn { min-width: 0; }
+    .profile-bio { line-height: 1.55; }
+    .profile-location { line-height: 1.45; }
+    .profile-links { gap: clamp(0.4rem, 1.2vw, 0.55rem); }
+    .profile-links a { min-height: 2.75rem; }
+    .facts { margin-top: clamp(1.5rem, 3vw, 2rem); }
+    .facts > div {
+      grid-template-columns: clamp(5.5rem, 18vw, 6.5rem) minmax(0, 1fr);
+      gap: clamp(0.65rem, 2vw, 1rem);
+      line-height: 1.5;
+    }
+    .skills { gap: clamp(1.5rem, 4vw, 2.5rem); }
+    .skill li { line-height: 1.45; }
+    .work-item {
+      gap: clamp(0.55rem, 1.5vw, 0.75rem);
+      padding-top: clamp(1.25rem, 3vw, 1.5rem);
+      padding-bottom: clamp(1.25rem, 3vw, 1.5rem);
+    }
+    .work-link {
+      min-height: 2.75rem;
+      align-items: center;
+      line-height: 1.35;
+    }
+    .faq-item {
+      padding-top: clamp(1.1rem, 2.5vw, 1.25rem);
+      padding-bottom: clamp(1.1rem, 2.5vw, 1.25rem);
+    }
+    .faq-item h3 { line-height: 1.25; }
+    .faq-item p { line-height: 1.65; }
+    .contact-lede { line-height: 1.55; }
+    .contact-form { gap: clamp(1rem, 3vw, 1.25rem); }
+    .field input:not([type="checkbox"]), .field select, .field textarea {
+      min-height: 2.75rem;
+      padding: clamp(0.65rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 0.85rem);
+      line-height: 1.45;
+    }
+    .field textarea { min-height: clamp(7.5rem, 20vw, 10rem); }
+    .form-actions { align-items: stretch; }
+    .form-actions .btn { flex: none; }
+    .form-status { line-height: 1.45; }
+    .contact-list li { line-height: 1.45; }
+    .footer-top { gap: clamp(2rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 2rem); }
+    .footer-list a { min-height: 2.75rem; }
+    .footer-bottom {
+      margin-top: clamp(2.25rem, 5vw, 3rem);
+      line-height: 1.45;
+    }
+    @media (max-width: 39.99rem) {
+      .hero-title { font-size: clamp(3.1rem, 15vw, 4.1rem); }
+      .lede { max-width: 31ch; font-size: clamp(1.05rem, 4.8vw, 1.18rem); }
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .actions .btn { min-height: 3rem; padding: 0.75rem 0.55rem; }
+      .profile-head {
+        grid-template-columns: 5.75rem minmax(0, 1fr);
+        gap: 0.85rem 1rem;
+      }
+      .avatar-ring { width: 5.75rem; height: 5.75rem; }
+      .profile-name { font-size: clamp(1.35rem, 6vw, 1.65rem); }
+      .profile-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .profile-actions .btn {
+        width: 100%;
+        padding-left: 0.55rem;
+        padding-right: 0.55rem;
+        font-size: clamp(0.78rem, 3.5vw, 0.93rem);
+      }
+      .profile-links a {
+        min-height: 2.75rem;
+        padding: 0.55rem 0.8rem;
+      }
+      .facts > div { grid-template-columns: 5.25rem minmax(0, 1fr); }
+      .contact-list li { align-items: center; }
+      .platform { font-size: 1.2rem; }
+      .form-actions { display: grid; grid-template-columns: 1fr; }
+      .form-actions .btn { width: 100%; }
+      .form-status { min-height: 1.45em; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { align-items: center; }
+      .footer-bottom p { flex-basis: 100%; }
+    }
+    @media (max-width: 25rem) {
+      .actions { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+      .profile-head { grid-template-columns: 5.25rem minmax(0, 1fr); }
+      .avatar-ring { width: 5.25rem; height: 5.25rem; }
+      .profile-actions { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
     }
   </style>
 
