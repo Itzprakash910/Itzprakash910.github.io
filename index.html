@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-DjyWo4yv8sbO7S+lQpOjio1jBhvuEMRBxv9Ee3kdSV8='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'none'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-eUJI2sOPQJavmzc6/Eb6r7LGYd1g6+PaYtiTeutZcfI=' https://www.googletagmanager.com; style-src 'self' 'sha256-O/fXuDf3HHdkqtacBfVgIHuZUn/EFFRTvhgDBz07A1Q='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'none'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <script>
     /* Mark that JavaScript runs, then apply the saved theme before first paint */
     document.documentElement.classList.add('js');
@@ -1147,12 +1147,60 @@
       .footer-top { grid-template-columns: 1fr; }
       .footer-brand { grid-column: auto; }
     }
+    .reading-progress {
+      position: fixed;
+      top: 4.5rem;
+      left: 0;
+      z-index: 31;
+      display: block;
+      width: 100%;
+      height: 3px;
+      border: 0;
+      appearance: none;
+      background: transparent;
+      color: var(--accent);
+    }
+    .reading-progress::-webkit-progress-bar { background: transparent; }
+    .reading-progress::-webkit-progress-value { background: var(--accent); }
+    .reading-progress::-moz-progress-bar { background: var(--accent); }
+    .language-toggle { min-width: 2.75rem; }
+    .scroll-top {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: 1rem;
+      z-index: 28;
+      background: var(--paper);
+      box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+    .scroll-top[hidden] { display: none; }
+    .project-details {
+      margin-top: 1rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .project-details summary {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .project-details p { max-width: 60ch; padding: 0.25rem 0 1rem; color: var(--ink-soft); }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .project-actions .btn { width: auto; }
+    .notes-list { display: grid; gap: 1.25rem; }
+    .note-card { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+    .note-card:last-child { border-bottom: 1px solid var(--rule); }
+    .note-card time { color: var(--ink-soft); font-size: 0.9rem; }
+    .note-card h3 { margin-top: 0.35rem; font-size: clamp(1.25rem, 3vw, 1.6rem); }
+    .note-card p { margin-top: 0.65rem; max-width: 62ch; color: var(--ink-soft); }
+    .note-card a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.5rem; font-weight: 600; }
   </style>
 
   <link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
@@ -1162,35 +1210,38 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-          <li><a class="slide-link" href="#about" data-spy="about">About</a></li>
-          <li><a class="slide-link" href="#skills" data-spy="skills">Skills</a></li>
-          <li><a class="slide-link" href="#work" data-spy="work">Work</a></li>
-          <li><a class="slide-link" href="#writing" data-spy="writing">Writing</a></li>
-          <li><a class="slide-link" href="#faq" data-spy="faq">FAQ</a></li>
-          <li><a class="slide-link" href="#contact" data-spy="contact">Contact</a></li>
+          <li><a class="slide-link" href="#about" data-spy="about" data-i18n="about">About</a></li>
+          <li><a class="slide-link" href="#skills" data-spy="skills" data-i18n="skills">Skills</a></li>
+          <li><a class="slide-link" href="#work" data-spy="work" data-i18n="work">Work</a></li>
+          <li><a class="slide-link" href="#writing" data-spy="writing" data-i18n="writing">Writing</a></li>
+          <li><a class="slide-link" href="#faq" data-spy="faq" data-i18n="faq">FAQ</a></li>
+          <li><a class="slide-link" href="#contact" data-spy="contact" data-i18n="contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-small header-cta" href="#contact">Say hello</a>
+        <a class="btn btn-primary btn-small header-cta" href="#contact" data-i18n="sayHello">Say hello</a>
+        <button class="btn btn-small language-toggle" id="language-toggle" type="button" aria-label="Switch to Hinglish" title="Switch language"><span id="language-label">HI</span></button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><svg class="icon i-moon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg><svg class="icon i-sun" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg></button>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon i-bars" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg><svg class="icon i-x" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></button>
       </div>
     </div>
   </header>
 
+  <progress id="reading-progress" class="reading-progress" max="100" value="0" aria-label="Reading progress"></progress>
+
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <h1 id="hero-title" class="hero-title"><span>Omprakash</span> <span>Ahirwar</span></h1>
-      <p class="lede">I'm a developer, designer, photographer and creator. I build small web projects, design the screens people use, and share photos, reels and quote posts.</p>
+      <p class="lede" data-i18n="heroLede">I'm a developer, designer, photographer and creator. I build small web projects, design the screens people use, and share photos, reels and quote posts.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#work">See my work<svg class="icon nudge" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg></a>
-        <a class="btn" href="#contact"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg>Say hello</a>
+        <a class="btn btn-primary" href="#work"><span data-i18n="seeWork">See my work</span><svg class="icon nudge" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg></a>
+        <a class="btn" href="#contact"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg><span data-i18n="sayHello">Say hello</span></a>
       </div>
     </section>
 
     <section id="about" class="section wrap reveal" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
+      <h2 id="about-title" data-i18n="about">About</h2>
       <div class="section-body">
         <article class="profile-card" aria-labelledby="profile-name">
           <header class="profile-head">
@@ -1204,16 +1255,16 @@
               <h3 id="profile-name" class="profile-name">Omprakash Ahirwar</h3>
               <p class="profile-handle">@heyomii_____08</p>
               <div class="profile-actions">
-                <a class="btn btn-primary btn-small" href="https://t.me/Crezy_op"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg>Message</a>
-                <button id="share-btn" class="btn btn-small" type="button"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"/></svg><span aria-live="polite">Share profile</span></button>
+                <a class="btn btn-primary btn-small" href="https://t.me/Crezy_op"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 0 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg><span data-i18n="message">Message</span></a>
+                <button id="share-btn" class="btn btn-small" type="button"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"/></svg><span aria-live="polite" data-i18n="shareProfile">Share profile</span></button>
               </div>
             </div>
           </header>
 
           <div class="profile-bio">
-            <p>Developer, designer, photographer and creator.</p>
-            <p>Quote posts, photos and reels.</p>
-            <p>DM for collaboration on Instagram or Telegram.</p>
+            <p data-i18n="profileRole">Developer, designer, photographer and creator.</p>
+            <p data-i18n="profileContent">Quote posts, photos and reels.</p>
+            <p data-i18n="collabDm">DM for collaboration on Instagram or Telegram.</p>
             <p class="profile-location"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>Patharya, Chhatarpur, Madhya Pradesh, India</p>
           </div>
 
@@ -1227,68 +1278,88 @@
         </article>
 
         <dl class="facts">
-          <div><dt>Name</dt><dd>Omprakash Ahirwar</dd></div>
-          <div><dt>Works in</dt><dd>Web development, interface design, photography and content creation</dd></div>
-          <div><dt>Project</dt><dd>PresetHub, a Lightroom presets and shayari website</dd></div>
-          <div><dt>Based in</dt><dd>Patharya, Chhatarpur, Madhya Pradesh, India</dd></div>
-          <div><dt>Online</dt><dd>Instagram, Facebook, GitHub and Telegram</dd></div>
+          <div><dt data-i18n="name">Name</dt><dd>Omprakash Ahirwar</dd></div>
+          <div><dt data-i18n="worksIn">Works in</dt><dd data-i18n="workAreas">Web development, interface design, photography and content creation</dd></div>
+          <div><dt data-i18n="project">Project</dt><dd data-i18n="projectType">PresetHub, a Lightroom presets and shayari website</dd></div>
+          <div><dt data-i18n="basedIn">Based in</dt><dd>Patharya, Chhatarpur, Madhya Pradesh, India</dd></div>
+          <div><dt data-i18n="online">Online</dt><dd data-i18n="socialList">Instagram, Facebook, GitHub and Telegram</dd></div>
                   </dl>
       </div>
     </section>
 
     <section id="skills" class="section wrap reveal" aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills</h2>
+      <h2 id="skills-title" data-i18n="skills">Skills</h2>
       <!-- Edit these lists with your real skills and tools -->
       <div class="section-body skills">
         <div class="skill">
-          <h3><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z"/></svg>Developer</h3>
+          <h3><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z"/></svg><span data-i18n="developer">Developer</span></h3>
           <ul>
-            <li>HTML, CSS and JavaScript</li>
-            <li>Responsive web pages</li>
-            <li>Publishing on GitHub Pages</li>
+            <li data-i18n="skillWeb">HTML, CSS and JavaScript</li>
+            <li data-i18n="skillResponsive">Responsive web pages</li>
+            <li data-i18n="skillPublishing">Publishing on GitHub Pages</li>
           </ul>
         </div>
         <div class="skill">
           <h3><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M512 256c0 .9 0 1.8 0 2.7-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48 0 3.4 .4 6.7 1 9.9 2.1 10.2 6.5 20 10.8 29.9 6.1 13.8 12.1 27.5 12.1 42 0 31.8-21.6 60.7-53.4 62-3.5 .1-7 .2-10.6 .2-141.4 0-256-114.6-256-256S114.6 0 256 0 512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg>Designer</h3>
           <ul>
-            <li>Layout and interface design</li>
-            <li>Typography and colour</li>
-            <li>Mobile-first screens</li>
+            <li data-i18n="skillLayout">Layout and interface design</li>
+            <li data-i18n="skillType">Typography and colour</li>
+            <li data-i18n="skillMobile">Mobile-first screens</li>
           </ul>
         </div>
         <div class="skill">
           <h3><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M149.1 64.8L138.7 96 64 96C28.7 96 0 124.7 0 160L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64l-74.7 0-10.4-31.2C356.4 45.2 338.1 32 317.4 32L194.6 32c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg>Creator</h3>
           <ul>
-            <li>Photography</li>
-            <li>Reels and short videos</li>
-            <li>Quote and caption posts</li>
+            <li data-i18n="skillPhoto">Photography</li>
+            <li data-i18n="skillReels">Reels and short videos</li>
+            <li data-i18n="skillQuotes">Quote and caption posts</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="work" class="section wrap reveal" aria-labelledby="work-title">
-      <h2 id="work-title">Work</h2>
+      <h2 id="work-title" data-i18n="work">Work</h2>
       <!-- Add one article.work-item for each project -->
       <div class="section-body">
         <article class="work-item">
           <h3>PresetHub</h3>
-          <p>A Lightroom presets and shayari website that I own.</p>
-          <a class="work-link" href="https://presethub.site/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg>Visit presethub.site</a>
+          <p data-i18n="projectIntro">A Lightroom presets and shayari website that I own.</p>
+          <a class="work-link" href="https://presethub.site/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg><span data-i18n="visitProject">Visit PresetHub</span></a>
+          <details class="project-details">
+            <summary data-i18n="viewDetails">View project details</summary>
+            <p data-i18n="projectCase">PresetHub is a project I own, focused on Lightroom presets and shayari. The public website is the live demo, and its source is available in my GitHub repository.</p>
+            <div class="project-actions">
+              <a class="btn btn-primary btn-small" href="https://presethub.site/" data-i18n="liveDemo">Live demo</a>
+              <a class="btn btn-small" href="https://github.com/Itzprakash910/presethub-website" data-i18n="viewSource">View source on GitHub</a>
+            </div>
+          </details>
         </article>
       </div>
     </section>
 
     <section id="writing" class="section wrap reveal" aria-labelledby="writing-title">
-      <h2 id="writing-title">Writing</h2>
-      <!-- Blog posts can go here later, or move to their own pages -->
+      <h2 id="writing-title" data-i18n="writing">Writing & updates</h2>
       <div class="section-body">
-        <p class="about-text">Notes on building things and making content. The first post is on its way.</p>
+        <div class="notes-list">
+          <article class="note-card">
+            <time datetime="2026-12-22" data-i18n="noteDate">22 December 2026</time>
+            <h3 data-i18n="notePortfolioTitle">A simple, responsive portfolio</h3>
+            <p data-i18n="notePortfolioText">This portfolio is built with HTML, CSS and JavaScript and hosted on GitHub Pages. The aim is to make the work, skills and contact options easy to find on both phones and desktops.</p>
+            <a href="https://github.com/Itzprakash910/Itzprakash910.github.io/commits/main" data-i18n="readUpdates">Read site updates</a>
+          </article>
+          <article class="note-card">
+            <time datetime="2026-12-22" data-i18n="noteDate">22 December 2026</time>
+            <h3 data-i18n="notePresetTitle">PresetHub: presets and shayari</h3>
+            <p data-i18n="notePresetText">PresetHub is my project for Lightroom presets and shayari. Visit the live site to explore it, or open its public GitHub repository to see the source.</p>
+            <a href="https://presethub.site/" data-i18n="readProject">Explore PresetHub</a>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="faq" class="section wrap reveal" aria-labelledby="faq-title">
-      <h2 id="faq-title">FAQ</h2>
+      <h2 id="faq-title" data-i18n="faq">FAQ</h2>
       <div class="section-body faq">
         <div class="faq-item">
           <h3>Who is Omprakash Ahirwar?</h3>
@@ -1334,35 +1405,35 @@
     </section>
 
     <section id="contact" class="section wrap reveal" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
+      <h2 id="contact-title" data-i18n="contact">Contact</h2>
       <div class="section-body">
-        <p class="contact-lede">Send a message with the form below. I reply to the email address you enter, so my own address is not published anywhere on this site.</p>
+        <p class="contact-lede" data-i18n="contactLede">Send a message with the form below. I reply to the email address you enter, so my own address is not published anywhere on this site.</p>
         <form class="contact-form" id="contact-form" novalidate>
           <div class="form-row">
             <div class="field">
-              <label for="f-name">Name</label>
+              <label for="f-name" data-i18n="name">Name</label>
               <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
               <p class="field-error" id="name-error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="f-email">Email</label>
+              <label for="f-email" data-i18n="email">Email</label>
               <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error">
               <p class="field-error" id="email-error" aria-live="polite"></p>
             </div>
           </div>
           <div class="field">
-            <label for="f-subject">Subject</label>
+            <label for="f-subject" data-i18n="subject">Subject</label>
             <select id="f-subject" name="subject" required aria-describedby="subject-error">
-              <option value="">Choose a subject</option>
-              <option>Collaboration</option>
-              <option>Freelance work</option>
-              <option>Photography</option>
-              <option>Something else</option>
+              <option value="" data-i18n="chooseSubject">Choose a subject</option>
+              <option data-i18n="collaboration">Collaboration</option>
+              <option data-i18n="freelance">Freelance work</option>
+              <option data-i18n="photography">Photography</option>
+              <option data-i18n="somethingElse">Something else</option>
             </select>
             <p class="field-error" id="subject-error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="f-message">Message</label>
+            <label for="f-message" data-i18n="message">Message</label>
             <textarea id="f-message" name="message" rows="5" maxlength="1000" required aria-describedby="message-error message-count"></textarea>
             <div class="field-meta">
               <p class="field-error" id="message-error" aria-live="polite"></p>
@@ -1371,7 +1442,7 @@
           </div>
           <div class="field form-consent">
             <input id="f-consent" name="consent" type="checkbox" aria-describedby="consent-error">
-            <label for="f-consent">I agree that my name, email and message are sent to Omprakash Ahirwar so he can reply. <a href="privacy.html">Read the privacy page</a>.</label>
+            <label for="f-consent"><span data-i18n="consentText">I agree that my name, email and message are sent to Omprakash Ahirwar so he can reply.</span> <a href="privacy.html" data-i18n="privacyLink">Read the privacy page</a>.</label>
             <p class="field-error" id="consent-error" aria-live="polite"></p>
           </div>
           <div class="hp" aria-hidden="true">
@@ -1379,7 +1450,7 @@
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="form-actions">
-            <button class="btn btn-primary" id="form-submit" type="submit">Send message</button>
+            <button class="btn btn-primary" id="form-submit" type="submit" data-i18n="sendMessage">Send message</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -1404,7 +1475,7 @@
           <span class="brand-mark" aria-hidden="true">OA</span>
           <span class="brand-name">Omprakash Ahirwar</span>
         </a>
-        <p class="footer-about">Developer, designer, photographer and creator. Small web projects, photos, reels and quote posts.</p>
+        <p class="footer-about" data-i18n="footerAbout">Developer, designer, photographer and creator. Small web projects, photos, reels and quote posts.</p>
         <ul class="social-buttons" aria-label="Social profiles">
           <li><a class="icon-btn" href="https://www.instagram.com/heyomii_____08" aria-label="Instagram"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
           <li><a class="icon-btn" href="https://www.facebook.com/share/1MA136zU3r/" aria-label="Facebook"><svg class="icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></svg></a></li>
@@ -1413,21 +1484,21 @@
       </div>
 
       <nav class="footer-col footer-explore" aria-labelledby="footer-explore">
-        <h2 id="footer-explore" class="footer-title">Explore</h2>
+        <h2 id="footer-explore" class="footer-title" data-i18n="explore">Explore</h2>
         <ul class="footer-list">
-          <li><a class="slide-link" href="#about">About</a></li>
-          <li><a class="slide-link" href="#skills">Skills</a></li>
-          <li><a class="slide-link" href="#work">Work</a></li>
-          <li><a class="slide-link" href="#writing">Writing</a></li>
-          <li><a class="slide-link" href="#faq">FAQ</a></li>
-          <li><a class="slide-link" href="#contact">Contact</a></li>
+          <li><a class="slide-link" href="#about" data-i18n="about">About</a></li>
+          <li><a class="slide-link" href="#skills" data-i18n="skills">Skills</a></li>
+          <li><a class="slide-link" href="#work" data-i18n="work">Work</a></li>
+          <li><a class="slide-link" href="#writing" data-i18n="writing">Writing</a></li>
+          <li><a class="slide-link" href="#faq" data-i18n="faq">FAQ</a></li>
+          <li><a class="slide-link" href="#contact" data-i18n="contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="footer-col">
-        <h2 class="footer-title">Get in touch</h2>
+        <h2 class="footer-title" data-i18n="getInTouch">Get in touch</h2>
         <ul class="footer-list">
-          <li><a class="slide-link" href="#contact"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg><span>Contact form</span></a></li>
+          <li><a class="slide-link" href="#contact"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg><span data-i18n="contactForm">Contact form</span></a></li>
           <li><a class="slide-link" href="https://t.me/Crezy_op"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"/></svg><span>@Crezy_op</span></a></li>
           <li><a class="slide-link" href="https://presethub.site/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg><span>presethub.site</span></a></li>
           <li class="footer-address"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg><span>Patharya, Chhatarpur, Madhya Pradesh, India</span></li>
@@ -1436,24 +1507,225 @@
     </div>
 
     <div class="wrap footer-bottom">
-      <p>&copy; 2026 Omprakash Ahirwar. Last updated <time datetime="2026-12-22">22 December 2026</time>.</p>
+      <p><span data-i18n="copyright">© 2026 Omprakash Ahirwar. Last updated</span> <time datetime="2026-12-22" data-i18n="noteDate">22 December 2026</time>.</p>
       <nav class="footer-legal" aria-label="Legal">
-        <a class="slide-link" href="privacy.html">Privacy</a>
+        <a class="slide-link" href="privacy.html" data-i18n="privacy">Privacy</a>
       </nav>
       <a class="icon-btn back-to-top" href="#top" aria-label="Back to top"><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></a>
     </div>
   </footer>
 
+  <button class="icon-btn scroll-top" id="scroll-top" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
+
   <div class="consent" id="consent-bar" role="region" aria-label="Analytics choice" hidden>
-    <p>This site uses Google Analytics only if you accept. Your choice is saved in this browser. <a href="privacy.html">Read the privacy page</a>.</p>
+    <p><span data-i18n="analyticsText">This site uses Google Analytics only if you accept. Your choice is saved in this browser.</span> <a href="privacy.html" data-i18n="privacyLink">Read the privacy page</a>.</p>
     <div class="consent-actions">
-      <button class="btn btn-small" id="consent-reject" type="button">Reject</button>
-      <button class="btn btn-small btn-primary" id="consent-accept" type="button">Accept</button>
+      <button class="btn btn-small" id="consent-reject" type="button" data-i18n="reject">Reject</button>
+      <button class="btn btn-small btn-primary" id="consent-accept" type="button" data-i18n="accept">Accept</button>
     </div>
   </div>
   <script>
     (function () {
       var root = document.documentElement;
+      var words = {
+        en: {
+          skip: 'Skip to content', about: 'About', skills: 'Skills', work: 'Work',
+          writing: 'Writing & updates', faq: 'FAQ', contact: 'Contact',
+          sayHello: 'Say hello', heroLede: "I'm a developer, designer, photographer and creator. I build small web projects, design the screens people use, and share photos, reels and quote posts.",
+          seeWork: 'See my work', message: 'Message', shareProfile: 'Share profile',
+          profileRole: 'Developer, designer, photographer and creator.',
+          profileContent: 'Quote posts, photos and reels.',
+          collabDm: 'DM for collaboration on Instagram or Telegram.',
+          name: 'Name', worksIn: 'Works in',
+          workAreas: 'Web development, interface design, photography and content creation',
+          project: 'Project', projectType: 'PresetHub, a Lightroom presets and shayari website',
+          basedIn: 'Based in', online: 'Online', socialList: 'Instagram, Facebook, GitHub and Telegram',
+          developer: 'Developer', designer: 'Designer', creator: 'Creator',
+          skillWeb: 'HTML, CSS and JavaScript', skillResponsive: 'Responsive web pages',
+          skillPublishing: 'Publishing on GitHub Pages', skillLayout: 'Layout and interface design',
+          skillType: 'Typography and colour', skillMobile: 'Mobile-first screens',
+          skillPhoto: 'Photography', skillReels: 'Reels and short videos',
+          skillQuotes: 'Quote and caption posts', projectIntro: 'A Lightroom presets and shayari website that I own.',
+          visitProject: 'Visit PresetHub', viewDetails: 'View project details',
+          projectCase: 'PresetHub is a project I own, focused on Lightroom presets and shayari. The public website is the live demo, and its source is available in my GitHub repository.',
+          liveDemo: 'Live demo', viewSource: 'View source on GitHub',
+          noteDate: '22 December 2026', notePortfolioTitle: 'A simple, responsive portfolio',
+          notePortfolioText: 'This portfolio is built with HTML, CSS and JavaScript and hosted on GitHub Pages. The aim is to make the work, skills and contact options easy to find on both phones and desktops.',
+          readUpdates: 'Read site updates', notePresetTitle: 'PresetHub: presets and shayari',
+          notePresetText: 'PresetHub is my project for Lightroom presets and shayari. Visit the live site to explore it, or open its public GitHub repository to see the source.',
+          readProject: 'Explore PresetHub', contactLede: 'Send a message with the form below. I reply to the email address you enter, so my own address is not published anywhere on this site.',
+          email: 'Email', subject: 'Subject', chooseSubject: 'Choose a subject',
+          collaboration: 'Collaboration', freelance: 'Freelance work',
+          photography: 'Photography', somethingElse: 'Something else',
+          consentText: 'I agree that my name, email and message are sent to Omprakash Ahirwar so he can reply.',
+          privacyLink: 'Read the privacy page', sendMessage: 'Send message',
+          footerAbout: 'Developer, designer, photographer and creator. Small web projects, photos, reels and quote posts.',
+          explore: 'Explore', getInTouch: 'Get in touch', contactForm: 'Contact form',
+          copyright: '© 2026 Omprakash Ahirwar. Last updated', privacy: 'Privacy',
+          readingProgress: 'Reading progress', backToTop: 'Back to top',
+          switchHinglish: 'Switch to Hinglish', switchEnglish: 'Switch to English',
+          switchDark: 'Switch to dark mode', switchLight: 'Switch to light mode',
+          themeTitle: 'Switch theme', menuOpen: 'Open menu', menuClose: 'Close menu',
+          linkCopied: 'Link copied', analyticsChoice: 'Analytics choice',
+          analyticsText: 'This site uses Google Analytics only if you accept. Your choice is saved in this browser.',
+          reject: 'Reject', accept: 'Accept',
+          invalidName: 'Please enter your name (2 to 80 characters).',
+          invalidEmail: 'Please enter a valid email address.',
+          chooseSubjectError: 'Please choose a subject.',
+          invalidMessage: 'Your message should be 10 to 1000 characters.',
+          consentError: 'Please tick the box so I can reply to you.',
+          waitMessage: 'Please wait a moment before sending another message.',
+          fixFields: 'Please fix the highlighted fields and try again.',
+          formInactive: 'The contact form is not active yet. Please message me on Telegram or Instagram for now.',
+          sending: 'Sending your message...',
+          sent: 'Thanks! Your message was sent. I will reply to the email you gave.',
+          sendFailed: 'Your message could not be sent. Please try again in a minute, or message me on Telegram.',
+          networkError: 'Network problem. Check your connection and try again.'
+        },
+        hi: {
+          skip: 'Seedha content par jaayein', about: 'Mere baare mein', skills: 'Skills',
+          work: 'Kaam', writing: 'Notes aur updates', faq: 'Sawaal-jawaab',
+          contact: 'Sampark', sayHello: 'Baat karein',
+          heroLede: 'Main developer, designer, photographer aur creator hoon. Chhote web projects banata hoon, useful screens design karta hoon, aur photos, reels aur quote posts share karta hoon.',
+          seeWork: 'Mera kaam dekhein', message: 'Message karein',
+          shareProfile: 'Profile share karein', profileRole: 'Developer, designer, photographer aur creator.',
+          profileContent: 'Quote posts, photos aur reels.',
+          collabDm: 'Collaboration ke liye Instagram ya Telegram par DM karein.',
+          name: 'Naam', worksIn: 'Kaam',
+          workAreas: 'Web development, interface design, photography aur content creation',
+          project: 'Project', projectType: 'PresetHub: Lightroom presets aur shayari website',
+          basedIn: 'Jagah', online: 'Profiles', socialList: 'Instagram, Facebook, GitHub aur Telegram',
+          developer: 'Developer', designer: 'Designer', creator: 'Creator',
+          skillWeb: 'HTML, CSS aur JavaScript', skillResponsive: 'Responsive web pages',
+          skillPublishing: 'GitHub Pages par publishing', skillLayout: 'Layout aur interface design',
+          skillType: 'Typography aur colours', skillMobile: 'Mobile-first screens',
+          skillPhoto: 'Photography', skillReels: 'Reels aur short videos',
+          skillQuotes: 'Quote aur caption posts',
+          projectIntro: 'Meri Lightroom presets aur shayari website.',
+          visitProject: 'PresetHub dekhein', viewDetails: 'Project ki details dekhein',
+          projectCase: 'PresetHub mera project hai, jahan Lightroom presets aur shayari par focus hai. Live demo public website hai aur iska source mere GitHub repository mein available hai.',
+          liveDemo: 'Live demo', viewSource: 'GitHub par source dekhein',
+          noteDate: '22 December 2026',
+          notePortfolioTitle: 'Simple aur responsive portfolio',
+          notePortfolioText: 'Yeh portfolio HTML, CSS aur JavaScript se bana hai aur GitHub Pages par hosted hai. Iska maksad hai ki phone aur desktop dono par kaam, skills aur contact options aasani se mil jaayein.',
+          readUpdates: 'Website updates dekhein',
+          notePresetTitle: 'PresetHub: presets aur shayari',
+          notePresetText: 'PresetHub mera Lightroom presets aur shayari wala project hai. Explore karne ke liye live website dekhein, ya source ke liye public GitHub repository kholein.',
+          readProject: 'PresetHub explore karein',
+          contactLede: 'Neeche diye form se message bhejein. Aapke diye email par reply milega; meri personal email is website par public nahi hai.',
+          email: 'Email', subject: 'Kis baare mein', chooseSubject: 'Subject chunein',
+          collaboration: 'Collaboration', freelance: 'Freelance kaam',
+          photography: 'Photography', somethingElse: 'Kuch aur',
+          consentText: 'Main sahmat hoon ki reply ke liye mera naam, email aur message Omprakash Ahirwar ko bheja jaaye.',
+          privacyLink: 'Privacy page dekhein', sendMessage: 'Message bhejein',
+          footerAbout: 'Developer, designer, photographer aur creator. Chhote web projects, photos, reels aur quote posts.',
+          explore: 'Explore karein', getInTouch: 'Sampark karein',
+          contactForm: 'Contact form', copyright: '© 2026 Omprakash Ahirwar. Aakhri update',
+          privacy: 'Privacy', readingProgress: 'Page padhne ki progress',
+          backToTop: 'Upar jaayein', switchHinglish: 'Hinglish mein badlein',
+          switchEnglish: 'English mein badlein', switchDark: 'Dark mode karein',
+          switchLight: 'Light mode karein', themeTitle: 'Theme badlein',
+          menuOpen: 'Menu kholein', menuClose: 'Menu band karein',
+          linkCopied: 'Link copy ho gaya', analyticsChoice: 'Analytics ki choice',
+          analyticsText: 'Aap allow karein tabhi yeh site Google Analytics use karti hai. Aapki choice is browser mein save hoti hai.',
+          reject: 'Mana karein', accept: 'Allow karein',
+          invalidName: 'Apna naam 2 se 80 characters mein enter karein.',
+          invalidEmail: 'Valid email address enter karein.',
+          chooseSubjectError: 'Kripya subject chunein.',
+          invalidMessage: 'Message 10 se 1000 characters ka hona chahiye.',
+          consentError: 'Reply ke liye checkbox par tick karein.',
+          waitMessage: 'Doosra message bhejne se pehle thoda wait karein.',
+          fixFields: 'Highlighted fields theek karke phir try karein.',
+          formInactive: 'Contact form abhi active nahi hai. Filhaal Telegram ya Instagram par message karein.',
+          sending: 'Aapka message bheja ja raha hai...',
+          sent: 'Shukriya! Message bhej diya gaya hai. Diye gaye email par reply milega.',
+          sendFailed: 'Message nahi bheja ja saka. Thodi der mein phir try karein ya Telegram par message karein.',
+          networkError: 'Network issue. Connection check karke phir try karein.'
+        }
+      };
+      var faqHi = [
+        ['Omprakash Ahirwar kaun hain?', 'Omprakash Ahirwar Patharya, Chhatarpur, Madhya Pradesh, India ke developer, designer, photographer aur content creator hain. Woh chhote web projects banate hain, user-friendly screens design karte hain aur Instagram par photos, reels aur quote posts share karte hain.'],
+        ['Omprakash Ahirwar kya banate hain?', 'Woh HTML, CSS aur JavaScript se websites aur web interfaces banate hain aur GitHub Pages par publish karte hain. Unka featured project PresetHub hai, jo Lightroom presets aur shayari ki website hai.'],
+        ['PresetHub kya hai?', 'PresetHub (presethub.site) Omprakash Ahirwar ka Lightroom presets aur shayari marketplace project hai. Portfolio par featured project hai; website par jaakar ise dekhein.'],
+        ['Omprakash Ahirwar kahan rehte hain?', 'Woh Patharya, Chhatarpur, Madhya Pradesh, India ke paas Khajuraho mein hain. Website par sirf gaon, district aur state diya hai; poora ghar ka address nahi.'],
+        ['Omprakash Ahirwar se contact kaise karein?', 'Is page ke Contact section mein form use karein. Aap Telegram par @Crezy_op ko message kar sakte hain ya Instagram par @heyomii_____08 ko DM bhej sakte hain.'],
+        ['Kya Omprakash Ahirwar collaboration ke liye available hain?', 'Haan. Instagram bio mein collaboration DMs ke liye invite hai. Contact form mein Collaboration chunein, ya Instagram/Telegram par project ki short details bhejein.'],
+        ['Unki photos aur reels kahan dekhein?', 'Instagram par @heyomii_____08 dekhein. Wahan photos, reels aur quote posts share hote hain; baaki profiles About section mein linked hain.'],
+        ['Unka GitHub profile kya hai?', 'GitHub username Itzprakash910 hai. Is website ka code github.com/Itzprakash910 par hai aur website GitHub Pages par hosted hai. Public repositories browse karne ke liye profile dekhein.'],
+        ['Omprakash Ahirwar kaun si technologies use karte hain?', 'Omprakash Ahirwar responsive web pages banane ke liye HTML, CSS aur JavaScript use karte hain. Woh interface layout, typography, photography, reels aur short-form content par bhi kaam karte hain.'],
+        ['Kya aap Omprakash Ahirwar ko project ke liye hire kar sakte hain?', 'Collaboration ya freelance enquiry ke liye portfolio ka contact form use karein aur sahi subject chunein. Project, goals aur timeline short mein batayein, phir reply ke liye apna email enter karein.']
+      ];
+      var language = 'en';
+      function t(key) {
+        return (words[language] && words[language][key]) || words.en[key] || key;
+      }
+
+      function applyLanguage(next) {
+        language = next === 'hi' ? 'hi' : 'en';
+        Object.keys(words[language]).forEach(function (key) {
+          document.querySelectorAll('[data-i18n="' + key + '"]').forEach(function (el) {
+            el.textContent = words[language][key];
+          });
+        });
+        document.documentElement.lang = language === 'hi' ? 'hi-Latn' : 'en';
+        document.title = language === 'hi'
+          ? 'Omprakash Ahirwar | Developer, Designer, Photographer aur Creator'
+          : 'Omprakash Ahirwar | Developer, Designer, Photographer and Content Creator';
+        var description = document.querySelector('meta[name="description"]');
+        if (description) description.content = language === 'hi'
+          ? 'Omprakash Ahirwar Patharya, Chhatarpur ke developer, designer, photographer aur content creator hain. Unke projects, PresetHub aur contact details dekhein.'
+          : 'Omprakash Ahirwar is a developer, designer, photographer and content creator from Patharya, Chhatarpur, Madhya Pradesh. See his web projects, PresetHub, skills, photography and social media links.';
+        var faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(function (item, index) {
+          if (!faqHi[index]) return;
+          var question = item.querySelector('h3');
+          var answer = item.querySelector('p');
+          if (question && answer) {
+            question.textContent = language === 'hi' ? faqHi[index][0] : faqItemsEnglish[index][0];
+            answer.textContent = language === 'hi' ? faqHi[index][1] : faqItemsEnglish[index][1];
+          }
+        });
+        var langButton = document.getElementById('language-toggle');
+        langButton.setAttribute('aria-label', language === 'hi' ? t('switchEnglish') : t('switchHinglish'));
+        langButton.title = langButton.getAttribute('aria-label');
+        document.getElementById('language-label').textContent = language === 'hi' ? 'EN' : 'HI';
+        var readingProgress = document.getElementById('reading-progress');
+        if (readingProgress) readingProgress.setAttribute('aria-label', t('readingProgress'));
+        var backTop = document.getElementById('scroll-top');
+        if (backTop) {
+          backTop.setAttribute('aria-label', t('backToTop'));
+          backTop.title = t('backToTop');
+        }
+        var themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.title = t('themeTitle');
+          themeBtn.setAttribute('aria-label', t(root.dataset.theme === 'dark' ? 'switchLight' : 'switchDark'));
+        }
+        var menuBtn = document.getElementById('nav-toggle');
+        if (menuBtn) menuBtn.setAttribute('aria-label', menuBtn.getAttribute('aria-expanded') === 'true' ? t('menuClose') : t('menuOpen'));
+        var consentBar = document.getElementById('consent-bar');
+        if (consentBar) consentBar.setAttribute('aria-label', t('analyticsChoice'));
+        try { localStorage.setItem('language', language); } catch (e) {}
+      }
+      var faqItemsEnglish = [
+        ['Who is Omprakash Ahirwar?', 'Omprakash Ahirwar is a developer, designer, photographer and content creator from Patharya, Chhatarpur, Madhya Pradesh, India. He builds small web projects, designs the screens people use, and shares photos, reels and quote posts on Instagram.'],
+        ['What does Omprakash Ahirwar build?', 'He builds small websites and web interfaces with HTML, CSS and JavaScript, and publishes them on GitHub Pages. His featured project is PresetHub, a Lightroom presets and shayari website that he owns.'],
+        ['What is PresetHub?', 'PresetHub (presethub.site) is a Lightroom presets and shayari marketplace owned by Omprakash Ahirwar. It is the featured project in his portfolio, and you can visit presethub.site to see it.'],
+        ['Where is Omprakash Ahirwar based?', 'He is based in Patharya, Chhatarpur, Madhya Pradesh, India, near Khajuraho. The website shows the village, district and state only, not a full home address.'],
+        ['How can I contact Omprakash Ahirwar?', 'Use the contact form in the Contact section of this page. You can also message @Crezy_op on Telegram or send a DM on Instagram at @heyomii_____08.'],
+        ['Is Omprakash Ahirwar open to collaboration?', 'Yes. His Instagram bio invites collaboration DMs. Choose Collaboration as the subject in the contact form, or send a DM on Instagram or Telegram. Briefly describe the project, and he can reply to the email address you enter in the form.'],
+        ['Where can I see his photos and reels?', 'On Instagram at @heyomii_____08. He posts photos, reels and quote posts there, and his other profiles are linked in the About section of this page.'],
+        ['What is his GitHub profile?', 'His GitHub username is Itzprakash910. The code for this website is published at github.com/Itzprakash910, and the site is hosted on GitHub Pages at itzprakash910.github.io. Use the profile to browse his public repositories.'],
+        ['What technologies does Omprakash Ahirwar use?', 'Omprakash Ahirwar uses HTML, CSS and JavaScript to build responsive web pages. He also works with interface layout, typography, photography, reels and short-form content, and he publishes websites through GitHub Pages.'],
+        ['Can you hire Omprakash Ahirwar for a project?', 'For collaboration or freelance enquiries, use the contact form on this portfolio and select an appropriate subject. Briefly describe the project, goals and timeline, then enter an email address where Omprakash Ahirwar can respond.']
+      ];
+      try {
+        language = localStorage.getItem('language') === 'hi' ? 'hi' : 'en';
+      } catch (e) {}
+      applyLanguage(language);
+      document.getElementById('language-toggle').addEventListener('click', function () {
+        applyLanguage(language === 'en' ? 'hi' : 'en');
+      });
 
       /* Theme toggle: moon in light mode, sun in dark mode */
       var themeBtn = document.getElementById('theme-toggle');
@@ -1467,7 +1739,7 @@
       function applyTheme(theme) {
         root.dataset.theme = theme;
         var dark = theme === 'dark';
-        themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeBtn.setAttribute('aria-label', t(dark ? 'switchLight' : 'switchDark'));
         moon.toggleAttribute('hidden', dark);
         sun.toggleAttribute('hidden', !dark);
       }
@@ -1486,7 +1758,7 @@
       function setMenu(open) {
         nav.classList.toggle('is-open', open);
         navBtn.setAttribute('aria-expanded', String(open));
-        navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navBtn.setAttribute('aria-label', t(open ? 'menuClose' : 'menuOpen'));
         bars.toggleAttribute('hidden', open);
         cross.toggleAttribute('hidden', !open);
       }
@@ -1503,10 +1775,23 @@
 
       /* Header gets a divider line once the page scrolls */
       var header = document.getElementById('site-header');
+      var readingProgress = document.getElementById('reading-progress');
+      var scrollTopBtn = document.getElementById('scroll-top');
+      function updateScrollControls() {
+        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        readingProgress.value = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+        scrollTopBtn.hidden = window.scrollY < 480;
+      }
       function onScroll() {
         header.classList.toggle('is-scrolled', window.scrollY > 8);
+        updateScrollControls();
       }
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateScrollControls);
+      scrollTopBtn.addEventListener('click', function () {
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
       onScroll();
 
       /* Sections fade in as they enter the screen */
@@ -1535,8 +1820,8 @@
             navigator.share({ title: document.title, url: url }).catch(function () {});
           } else if (navigator.clipboard) {
             navigator.clipboard.writeText(url).then(function () {
-              label.textContent = 'Link copied';
-              setTimeout(function () { label.textContent = 'Share profile'; }, 2000);
+              label.textContent = t('linkCopied');
+              setTimeout(function () { label.textContent = t('shareProfile'); }, 2000);
             }).catch(function () {});
           }
         });
@@ -1556,11 +1841,11 @@
         var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         var rules = [
-          { id: 'f-name', err: 'name-error', check: function (el) { var v = el.value.trim(); return (v.length >= 2 && v.length <= 80) ? '' : 'Please enter your name (2 to 80 characters).'; } },
-          { id: 'f-email', err: 'email-error', check: function (el) { var v = el.value.trim(); return (v.length <= 120 && EMAIL_RE.test(v)) ? '' : 'Please enter a valid email address.'; } },
-          { id: 'f-subject', err: 'subject-error', check: function (el) { return el.value ? '' : 'Please choose a subject.'; } },
-          { id: 'f-message', err: 'message-error', check: function (el) { var v = el.value.trim(); return (v.length >= 10 && v.length <= 1000) ? '' : 'Your message should be 10 to 1000 characters.'; } },
-          { id: 'f-consent', err: 'consent-error', check: function (el) { return el.checked ? '' : 'Please tick the box so I can reply to you.'; } }
+          { id: 'f-name', err: 'name-error', check: function (el) { var v = el.value.trim(); return (v.length >= 2 && v.length <= 80) ? '' : t('invalidName'); } },
+          { id: 'f-email', err: 'email-error', check: function (el) { var v = el.value.trim(); return (v.length <= 120 && EMAIL_RE.test(v)) ? '' : t('invalidEmail'); } },
+          { id: 'f-subject', err: 'subject-error', check: function (el) { return el.value ? '' : t('chooseSubjectError'); } },
+          { id: 'f-message', err: 'message-error', check: function (el) { var v = el.value.trim(); return (v.length >= 10 && v.length <= 1000) ? '' : t('invalidMessage'); } },
+          { id: 'f-consent', err: 'consent-error', check: function (el) { return el.checked ? '' : t('consentError'); } }
         ];
 
         function validate() {
@@ -1594,19 +1879,19 @@
           e.preventDefault();
           if (document.getElementById('f-website').value) {
             form.reset();
-            showStatus('success', 'Thanks! Your message was sent.');
+            showStatus('success', t('sent'));
             return;
           }
           if (Date.now() < cooldownUntil) {
-            showStatus('error', 'Please wait a moment before sending another message.');
+            showStatus('error', t('waitMessage'));
             return;
           }
           if (!validate()) {
-            showStatus('error', 'Please fix the highlighted fields and try again.');
+            showStatus('error', t('fixFields'));
             return;
           }
           if (!CONTACT_ACCESS_KEY) {
-            showStatus('error', 'The contact form is not active yet. Please message me on Telegram or Instagram for now.');
+            showStatus('error', t('formInactive'));
             return;
           }
           var payload = {
@@ -1618,7 +1903,7 @@
           };
           submitBtn.disabled = true;
           submitBtn.setAttribute('aria-busy', 'true');
-          showStatus('info', 'Sending your message...');
+          showStatus('info', t('sending'));
           cooldownUntil = Date.now() + 30000;
 
           fetch(CONTACT_ENDPOINT, {
@@ -1632,13 +1917,13 @@
               if (res.ok && data.success === true) {
                 form.reset();
                 countEl.textContent = '0 / 1000';
-                showStatus('success', 'Thanks! Your message was sent. I will reply to the email you gave.');
+                showStatus('success', t('sent'));
               } else {
-                showStatus('error', 'Your message could not be sent. Please try again in a minute, or message me on Telegram.');
+                showStatus('error', t('sendFailed'));
               }
             });
           }).catch(function () {
-            showStatus('error', 'Network problem. Check your connection and try again.');
+            showStatus('error', t('networkError'));
           }).then(release);
         });
       })();
