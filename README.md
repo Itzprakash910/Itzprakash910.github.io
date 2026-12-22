@@ -42,6 +42,12 @@ Before you push, run:
 
     python3 scripts/check_site.py
 
+## Security headers
+
+This is a static GitHub Pages site, so repository files cannot add HTTP response headers such as `X-Frame-Options`, `X-Content-Type-Options`, `HSTS`, `Permissions-Policy` or `frame-ancestors`.
+
+The HTML includes a strict CSP, a frame-buster fallback, HTTPS upgrade enforcement, a referrer policy, inline-script hashes and a security contact. For stronger anti-clickjacking and browser isolation on a custom domain, configure the response headers at Cloudflare or another proxy/CDN; do not add them only as `<meta http-equiv>` tags.
+
 ## Update the site
 
 Edit the files, then run:

@@ -104,6 +104,11 @@ for page in PAGES:
     csp = csp.group(1)
     if "'unsafe-inline'" in csp:
         fail(f'{page}: unsafe-inline in CSP')
+    for required in ("object-src 'none'", "base-uri 'self'", "form-action 'none'",
+                     "frame-src 'none'", "worker-src 'none'",
+                     "upgrade-insecure-requests"):
+        if required not in csp:
+            fail(f'{page}: missing CSP directive {required}')
     blocks = [m.group(2) for m in re.finditer(r'<script((?:\s[^>]*)?)>([\s\S]*?)</script>', html)
               if 'src=' not in (m.group(1) or '') and 'ld+json' not in (m.group(1) or '')]
     blocks += re.findall(r'<style>([\s\S]*?)</style>', html)
