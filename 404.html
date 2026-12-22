@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-VnsNNgTM5mD8sHVEfRghMmihj+okx0vev7iaxgrFn6s=' https://www.googletagmanager.com; style-src 'self' 'sha256-MvaIOHqDR2YLzgvyoMyLQl0aQlFqHMhTWldhhH8vhWs='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SM/ZZxMu4Na7UWgmQ8bMcEFA5XKIfdQBNOF1EOvchYI=' 'sha256-5As/r54/xWUUQI3+sAocldphLxTHsyomG+dunzZaC/0=' https://www.googletagmanager.com; style-src 'self' 'sha256-I480bPM7LSm8/55a4x1goOEIFRT2g4QkBQb680GGvLY='; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <script>
     /* Mark that JavaScript runs, then apply the saved theme before first paint */
     document.documentElement.classList.add('js');
@@ -556,9 +556,138 @@
     .legal h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; }
     .legal p { margin-top: 0.6rem; max-width: 62ch; }
     .legal .lede { margin-top: 0; font-size: 1.15rem; color: var(--ink-soft); }
-    .error-page { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding-top: 4rem; padding-bottom: 4rem; }
-    .error-page h1 { font-size: clamp(2.8rem, 10vw, 6.5rem); line-height: 0.95; letter-spacing: -0.04em; margin-top: 0.5rem; }
-    .error-page .actions { margin-top: 2rem; }
+    .error-page {
+      min-height: min(76svh, 54rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+    .error-copy { position: relative; z-index: 1; }
+    .error-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .error-kicker-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .error-page h1 {
+      max-width: 10ch;
+      font-size: clamp(3.2rem, 7.8vw, 6.6rem);
+      line-height: 0.91;
+      letter-spacing: -0.055em;
+      margin-top: 1.2rem;
+    }
+    .error-page h1 span { color: var(--ink-soft); }
+    .error-page .lede {
+      max-width: 38rem;
+      margin-top: 1.25rem;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      animation-delay: 0.12s;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      animation-delay: 0.24s;
+    }
+    .error-actions .btn { width: auto; }
+    .error-links { margin-top: 2rem; }
+    .error-links-label { color: var(--ink-soft); font-size: 0.9rem; }
+    .error-links ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.35rem; }
+    .error-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .error-art {
+      position: relative;
+      width: min(100%, 25rem);
+      aspect-ratio: 1;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 15%, var(--paper)), transparent 62%),
+        var(--paper);
+      box-shadow: 0 2rem 5rem -3.5rem color-mix(in srgb, var(--ink) 35%, transparent);
+      animation: rise 0.9s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .error-orbit {
+      position: absolute;
+      inset: 9%;
+      border: 1px dashed color-mix(in srgb, var(--ink-soft) 42%, transparent);
+      border-radius: 50%;
+      animation: orbit-spin 32s linear infinite;
+    }
+    .error-orbit::before, .error-orbit::after {
+      content: "";
+      position: absolute;
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--rule);
+    }
+    .error-orbit::before { top: 13%; left: 13%; }
+    .error-orbit::after { right: 4%; bottom: 24%; width: 0.5rem; height: 0.5rem; background: var(--ink-soft); }
+    .error-orbit-inner {
+      position: absolute;
+      inset: 18%;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--rule));
+      border-radius: 50%;
+      animation: orbit-spin 24s linear infinite reverse;
+    }
+    .error-orbit-inner::before {
+      content: "";
+      position: absolute;
+      top: -0.3rem;
+      left: 50%;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+    .error-core {
+      display: grid;
+      justify-items: center;
+      gap: 0.35rem;
+      transform: rotate(-8deg);
+      animation: error-float 4s ease-in-out infinite;
+    }
+    .error-core strong {
+      font-family: var(--display);
+      font-size: clamp(4.5rem, 12vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+    }
+    .error-core span {
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+    }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    @keyframes error-float { 50% { transform: translateY(-0.65rem) rotate(-5deg); } }
+    @media (max-width: 39.99rem) {
+      .error-page { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 3rem; }
+      .error-art { width: min(72vw, 18rem); grid-row: 1; }
+      .error-core strong { font-size: clamp(4.5rem, 22vw, 6rem); }
+      .error-links { margin-top: 1.5rem; }
+    }
     .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
     .footer-legal .btn { min-height: 2.75rem; }
     .consent {
@@ -799,12 +928,31 @@
   </header>
 
   <main id="main" class="wrap error-page">
-    <p>Error 404</p>
-    <h1>Page not found</h1>
-    <p class="lede">The page you are looking for does not exist or has moved. Here are a few places to go instead.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="index.html">Go to the home page</a>
-      <a class="btn" href="privacy.html">Privacy</a>
+    <div class="error-copy">
+      <p class="error-kicker"><span class="error-kicker-dot" aria-hidden="true"></span>Error 404 · Page not found</p>
+      <h1>Looks like this page <span>missed its turn.</span></h1>
+      <p class="lede">The link may be outdated, or the page may have moved. Let’s get you back to something useful.</p>
+      <div class="actions error-actions">
+        <a class="btn btn-primary" href="index.html">Back to homepage</a>
+        <a class="btn" href="index.html#work">Explore projects</a>
+        <button class="btn" id="go-back" type="button">Go back</button>
+      </div>
+      <nav class="error-links" aria-label="Popular portfolio sections">
+        <p class="error-links-label">Or jump straight to:</p>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="error-art" aria-hidden="true">
+      <div class="error-orbit"><div class="error-orbit-inner"></div></div>
+      <div class="error-core">
+        <strong>404</strong>
+        <span>LOST IN SPACE</span>
+      </div>
     </div>
   </main>
 
@@ -888,6 +1036,22 @@
         applyTheme(next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+
+      /* Return to the previous page only when it belongs to this site. */
+      var backBtn = document.getElementById('go-back');
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          var sameSiteReferrer = false;
+          try {
+            sameSiteReferrer = document.referrer && new URL(document.referrer).origin === window.location.origin;
+          } catch (e) {}
+          if (sameSiteReferrer && window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = 'index.html';
+          }
+        });
+      }
 
       /* Mobile menu */
       var navBtn = document.getElementById('nav-toggle');
