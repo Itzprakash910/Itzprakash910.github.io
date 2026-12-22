@@ -16,10 +16,24 @@
 
 - [PresetHub](https://presethub.site/): Lightroom presets and shayari website owned by Omprakash Ahirwar.
 
+## Key facts
+
+- Name: Omprakash Ahirwar (also written Omprakash). Official website: https://itzprakash910.github.io/
+- Roles: developer, designer, photographer and content creator.
+- Location: Patharya, Chhatarpur, Madhya Pradesh, India, near Khajuraho.
+- Featured project: PresetHub (presethub.site), a Lightroom presets and shayari marketplace owned by Omprakash Ahirwar.
+- Social: Instagram @heyomii_____08 (photos, reels, quote posts), Telegram @Crezy_op, GitHub Itzprakash910.
+- Contact: the contact form in the Contact section of https://itzprakash910.github.io/. No email address is published on this site.
+- Collaboration: his Instagram bio invites collaboration DMs.
+- Last updated: 20 December 2026.
+
 ## Frequently asked questions
 
-- Who is Omprakash Ahirwar? Omprakash Ahirwar is a developer, designer, photographer and content creator from Patharya, Chhatarpur, Madhya Pradesh, India. He builds small web projects and shares photos, reels and quote posts.
-- What does Omprakash Ahirwar build? He builds small websites and web interfaces with HTML, CSS and JavaScript. His featured project is PresetHub (presethub.site), a Lightroom presets and shayari website.
-- Where is Omprakash Ahirwar based? He is based in Patharya, Chhatarpur, Madhya Pradesh, India.
-- How can I contact Omprakash Ahirwar? Use the contact form in the Contact section, message @Crezy_op on Telegram, or send a DM on Instagram at @heyomii_____08 for collaboration.
-- Where can I see his photos and reels? On Instagram at @heyomii_____08, where he posts photos, reels and quote posts.
+- Who is Omprakash Ahirwar? Omprakash Ahirwar is a developer, designer, photographer and content creator from Patharya, Chhatarpur, Madhya Pradesh, India. He builds small web projects, designs the screens people use, and shares photos, reels and quote posts on Instagram.
+- What does Omprakash Ahirwar build? He builds small websites and web interfaces with HTML, CSS and JavaScript, and publishes them on GitHub Pages. His featured project is PresetHub, a Lightroom presets and shayari website that he owns.
+- What is PresetHub? PresetHub (presethub.site) is a Lightroom presets and shayari marketplace owned by Omprakash Ahirwar. It is the featured project in his portfolio, and you can visit presethub.site to see it.
+- Where is Omprakash Ahirwar based? He is based in Patharya, Chhatarpur, Madhya Pradesh, India, near Khajuraho. The website shows the village, district and state only, not a full home address.
+- How can I contact Omprakash Ahirwar? Use the contact form in the Contact section of this page. You can also message @Crezy_op on Telegram or send a DM on Instagram at @heyomii_____08.
+- Is Omprakash Ahirwar open to collaboration? Yes. His Instagram bio invites collaboration DMs. Choose Collaboration as the subject in the contact form, or send a DM on Instagram or Telegram. Briefly describe the project, and he can reply to the email address you enter in the form.
+- Where can I see his photos and reels? On Instagram at @heyomii_____08. He posts photos, reels and quote posts there, and his other profiles are linked in the About section of this page.
+- What is his GitHub profile? His GitHub username is Itzprakash910. The code for this website is published at github.com/Itzprakash910, and the site is hosted on GitHub Pages at itzprakash910.github.io. Use the profile to browse his public repositories.

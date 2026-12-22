@@ -5,6 +5,8 @@ Run from the repo folder:  python3 scripts/check_site.py
 It exits with status 1 if any check fails.
 """
 import base64, hashlib, json, os, re, sys
+from html import unescape as _u
+import html as htmlmod
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -131,6 +133,26 @@ for page in PAGES:
         for anchor in set(re.findall(r'href="#([^"#]+)"', html)):
             if anchor not in tags.ids and anchor not in ('top', 'main'):
                 fail(f'index.html: broken anchor #{anchor}')
+        graph = []
+        for m in re.finditer(r'<script type="application/ld\+json">([\s\S]*?)</script>', html):
+            graph += json.loads(m.group(1)).get('@graph', [])
+        faq = [g for g in graph if g.get('@type') == 'FAQPage']
+        if len(faq) != 1:
+            fail('index.html: expected one FAQPage in JSON-LD')
+        else:
+            schema_items = [(q['name'], q['acceptedAnswer']['text']) for q in faq[0]['mainEntity']]
+            visible = re.findall(r'<div class="faq-item">\s*<h3>(.*?)</h3>\s*<p>(.*?)</p>', html, re.S)
+            visible = [(htmlmod.unescape(q), htmlmod.unescape(a)) for q, a in visible]
+            if visible != schema_items:
+                fail('FAQ on the page does not match the FAQPage JSON-LD')
+            if len(visible) < 8:
+                fail(f'FAQ has {len(visible)} questions; keep at least 8')
+            for q, a in visible:
+                words = len(a.split())
+                if words < 25 or words > 80:
+                    fail(f'FAQ answer for "{q}" has {words} words; keep 25 to 80 for direct answers')
+        if not any(g.get('@type') == 'WebSite' and 'presethub' in g.get('url', '') for g in graph):
+            fail('PresetHub WebSite entity missing from JSON-LD')
         if html.count('<h1') != 1:
             fail(f'index.html: expected one h1, found {html.count("<h1")}')
 

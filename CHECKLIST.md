@@ -207,3 +207,17 @@ ACTION: old commits still contain the email address in git history. Rewriting hi
 - Cause: the form's consent box and the analytics banner both used the class "consent". The banner's CSS (position: fixed, bottom: 0) was also applied to the form, so the checkbox stuck to the bottom of the screen and did not move when ticked.
 - Fix: the form now uses the class "form-consent". The check script fails the build if the class "consent" is used anywhere except the analytics banner.
 - Browser check at 375 px: the form consent box is position static, it moves with the form, it can be ticked and unticked, and the only fixed element on the page is the hidden analytics banner.
+
+## 10. Round 7: SEO, AEO, GEO, AIO and SXO
+
+| Term | What it means | What the site does now | Still to do (ACTION) |
+|---|---|---|---|
+| SEO (search engine optimisation) | Pages rank in Google and Bing results | Unique title and description on every page, canonical tags, sitemap with images, robots.txt, mobile layout, fast static pages | Check Search Console Performance once a week. Bing Webmaster Tools |
+| AEO (answer engine optimisation) | Short, direct answers that search engines can quote | FAQ with 8 questions. Each question is an H3 and each answer is 25 to 80 words. FAQPage schema is generated from the same list, and the check script fails if they differ | Add a new question when people ask one in DMs or comments |
+| GEO (generative engine optimisation) | AI answers mention and cite the site | llms.txt with a summary, key facts and FAQ. Visible quick facts. Named sources through sameAs and rel="me". The last-updated date is visible | Test 30 questions on ChatGPT, Perplexity, Gemini and Claude each month and record the answers |
+| AIO (AI optimisation) | AI tools describe the person and brand accurately | One name, one role list and one location on the site, in schema and in llms.txt. PresetHub is linked as its own WebSite entity with the same creator. AI crawler policy in robots.txt | Keep the same bio on Instagram, Facebook, GitHub and Telegram. Optional: create a Wikidata item for the person |
+| SXO (search experience optimisation) | The visit is fast, clear and easy to act on | Static HTML, WebP image, self-hosted fonts, clear Contact form, one main call to action per section, reduced-motion support | Test on a real phone and check PageSpeed after each deploy |
+
+Checked by scripts/check_site.py: the FAQ on the page matches the FAQPage schema, there are at least 8 questions, every answer has 25 to 80 words, the PresetHub WebSite entity is present, and the crawler files exist.
+
+Contact form status: the form works only after the Web3Forms access key is added to the contact-access-key meta tag in index.html and privacy.html. Until then it shows "The contact form is not active yet" and no message is sent.
