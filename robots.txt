@@ -11,6 +11,8 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Amazonbot
 Allow: /
 
 # Training crawlers: blocked by a POLICY CHOICE. Delete this block to allow them.

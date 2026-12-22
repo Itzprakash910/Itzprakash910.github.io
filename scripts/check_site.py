@@ -160,6 +160,11 @@ for page in PAGES:
 robots = read('robots.txt')
 if 'Sitemap:' not in robots:
     fail('robots.txt has no Sitemap line')
+for ai_file in ('llms.txt', 'llms-full.txt'):
+    if not os.path.exists(os.path.join(ROOT, ai_file)):
+        fail(f'{ai_file} is missing')
+if 'llms.txt' not in read('index.html'):
+    fail('index.html does not link to llms.txt')
 if not os.path.exists(os.path.join(ROOT, '.well-known', 'security.txt')):
     fail('.well-known/security.txt is missing')
 if not os.path.exists(os.path.join(ROOT, '.nojekyll')):

@@ -16,6 +16,7 @@ Live site: https://itzprakash910.github.io
 - `icon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `site.webmanifest`: icons and app manifest
 - `robots.txt`, `sitemap.xml`: crawler files (AI crawler policy is inside robots.txt)
 - `llms.txt`: short summary and FAQ for AI tools
+- `llms-full.txt`: complete public profile data for AI tools
 - `.well-known/security.txt`: security contact
 - `googlebd85aa1dfde78f37.html`: Google Search Console verification file. Keep it.
 - `CHECKLIST.md`: review of the website against the checklists, with actions

@@ -25,7 +25,7 @@
 - Social: Instagram @heyomii_____08 (photos, reels, quote posts), Telegram @Crezy_op, GitHub Itzprakash910.
 - Contact: the contact form in the Contact section of https://itzprakash910.github.io/. No email address is published on this site.
 - Collaboration: his Instagram bio invites collaboration DMs.
-- Last updated: 20 December 2026.
+- Last updated: 22 December 2026.
 
 ## Frequently asked questions
 
@@ -37,3 +37,5 @@
 - Is Omprakash Ahirwar open to collaboration? Yes. His Instagram bio invites collaboration DMs. Choose Collaboration as the subject in the contact form, or send a DM on Instagram or Telegram. Briefly describe the project, and he can reply to the email address you enter in the form.
 - Where can I see his photos and reels? On Instagram at @heyomii_____08. He posts photos, reels and quote posts there, and his other profiles are linked in the About section of this page.
 - What is his GitHub profile? His GitHub username is Itzprakash910. The code for this website is published at github.com/Itzprakash910, and the site is hosted on GitHub Pages at itzprakash910.github.io. Use the profile to browse his public repositories.
+- What technologies does Omprakash Ahirwar use? He uses HTML, CSS and JavaScript for responsive web pages, with interface layout, typography, photography, reels and short-form content.
+- Can you hire Omprakash Ahirwar for a project? Use the contact form on the portfolio, choose an appropriate subject, and describe the project, goals and timeline. Enter an email address where he can respond.
