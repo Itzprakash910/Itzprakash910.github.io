@@ -27,6 +27,20 @@ Icons are inline SVG paths from Font Awesome Free (CC BY 4.0).
 
 Analytics is off. To turn it on, set `GA_MEASUREMENT_ID` in the script of `index.html` and `privacy.html`. A consent banner then appears, and nothing loads until a visitor accepts.
 
+## Contact form
+
+The form sends messages through Web3Forms. Sign up with your own email at web3forms.com, copy the access key, and put it in the `contact-access-key` meta tag in `index.html` and `privacy.html`:
+
+    sed -i 's|name="contact-access-key" content=""|name="contact-access-key" content="YOUR_KEY"|' index.html
+
+The key lives in a meta tag, not in the script, so changing it does not affect the Content Security Policy.
+
+## Checks
+
+Before you push, run:
+
+    python3 scripts/check_site.py
+
 ## Update the site
 
 Edit the files, then run:

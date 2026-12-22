@@ -159,3 +159,45 @@ Note on the Token guide's myths: 2FA does not stop a token that was stolen after
 - Footer: brand with social icon buttons, Explore links, a contact column, and a bottom bar with the privacy link and back-to-top button. Single column on mobile, three columns on desktop.
 - Bug fixed: theme and menu icons were both visible because the hidden attribute does not apply to SVG via the JavaScript property. Now the attribute is toggled correctly.
 - Browser checks (Chromium, local HTTP): no horizontal overflow at 375, 820 and 1280 px; no console errors or warnings; menu, theme switch and footer tested in light and dark.
+
+## 7. Round 4: buttons, duplicate links and footer lists
+
+- Hero: the two buttons sit side by side with equal width on mobile, on one line each.
+- Profile card: "Message" is one line, not wrapped. Share profile sits next to it.
+- Duplicate links removed: the hero text row of social links (Instagram, Facebook, GitHub, Telegram, Email), the profile's Telegram and Email pills (Telegram is the Message button; Email is in Contact), and the footer's Telegram and Email icons (they are in "Get in touch"). The full contact list is still in the Contact section.
+- Footer: Explore links in two columns on mobile, three social icon buttons, and one "Get in touch" list.
+- Checked in Chromium at 375 px in dark mode and at 1280 px: no horizontal overflow, no console errors.
+
+## 8. Round 5: reel checklist, private data and the contact form
+
+Based on the reels you shared (backend mistakes, vibe-coding failures, AEO and GEO). Items that do not apply to a static site are marked N/A.
+
+| Reel item | Status | Note |
+|---|---|---|
+| 01 API keys in the frontend | DONE | No secret keys. The Web3Forms access key is public by design; rotate it in the Web3Forms dashboard if it ever leaks |
+| 02, 05, 11, 12, 15-18 Auth, role checks, password hashing, sessions, JWT, IDOR | N/A | No login, no accounts, no user data |
+| 03, 07 SQL injection | N/A | No database |
+| 04 XSS, no input sanitising | DONE | Form input is written with textContent only; no innerHTML, outerHTML, eval or document.write |
+| 06, 09 CORS, insecure CORS | N/A | One cross-origin call, to the form API, allowed only in the CSP connect-src |
+| 07 .env pushed to GitHub | DONE | No .env files; .gitignore covers them; git history scanned, no keys |
+| 08 No rate limit, DDoS | PARTIAL | 30-second cooldown and a honeypot on the form. Server-side limits are the form provider's; check its dashboard |
+| 10 Outdated npm packages | N/A | No packages |
+| 11-13 Database schema, N+1, caching | N/A | Static files on GitHub Pages' CDN |
+| 14 Zero error handling | DONE | Friendly messages for validation, network and API errors; friendly 404 page |
+| 15 No logs or monitoring | PARTIAL | Form submissions are kept in the form provider's dashboard. Optional uptime monitor |
+| 16 No backups or rollback | DONE | Git history plus a zip copy. Roll back with git revert |
+| 17 No tests | DONE | scripts/check_site.py runs before each push; the form was also tested in a browser |
+| 18 Copy-paste, no structure | DONE | One template and one build pipeline, described in the README |
+| 19 A prompt fix creates new bugs | DONE | Every change was checked: JS syntax, CSP hashes, browser tests |
+| Backend: long password, body size | DONE | Form fields have maxlength: name 80, email 120, message 1000 |
+| Backend: debug mode, stack traces | N/A | Only generic messages are shown |
+| Prompt 2: sensitive data in logs or third parties | DONE | The form sends only name, email, subject and message. No passwords, OTPs or bank data |
+| Prompt 3: safe errors | PARTIAL | Users see a generic message. No reference ID, because there is no server log |
+| Prompt 4: price on server | N/A | Nothing is sold |
+| Private contact details | DONE | The personal email was removed from every page, structured data, FAQ, llms.txt, security.txt and the privacy page. The postal code was removed. Village, district and state stay for local search |
+| Security headers | PARTIAL | CSP and referrer policy are set. HSTS, X-Frame-Options and Permissions-Policy need a custom domain behind Cloudflare |
+| Privacy: consent for the form | DONE | The consent box is unticked by default and the privacy page explains what is sent, to whom and why |
+| Form accessibility | DONE | Labels, aria-invalid, aria-describedby, live messages, focus moves to the first error |
+
+ACTION: Telegram and Instagram stay public, so scammers may still send DMs. In Telegram, hide your phone number and limit who can message you. Never share OTPs or money with anyone who contacts you first.
+ACTION: old commits still contain the email address in git history. Rewriting history with git filter-repo is possible but changes every commit ID. Only do it if you are sure.
